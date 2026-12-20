@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stock Market Dashboard | Ronak Makwana</title>
+<style>
+:root {
+ --bg:#080d18;--card:#101a2a;--text:#f1f4ec;
+ --muted:#9aa6b7;--accent:#c7f36b;--line:#263247;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:Arial,sans-serif;padding:25px 7%}
+a{color:var(--accent);text-decoration:none}
+header{display:flex;justify-content:space-between;align-items:center;padding:20px 0;border-bottom:1px solid var(--line)}
+.logo{font-size:23px;font-weight:bold}
+.label{color:var(--accent);font-size:12px;letter-spacing:2px;margin-top:45px}
+h1{font-size:clamp(35px,6vw,65px);margin:18px 0}
+p{color:var(--muted);line-height:1.8}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:35px 0}
+.card{background:var(--card);border:1px solid var(--line);padding:25px;border-radius:8px}
+.card small{color:var(--muted)}
+.card h2{font-size:28px;margin:15px 0}
+.up{color:var(--accent)}
+.down{color:#ff7777}
+section{margin:55px 0}
+h2{margin-bottom:20px}
+table{width:100%;border-collapse:collapse;background:var(--card)}
+th,td{text-align:left;padding:17px;border-bottom:1px solid var(--line);font-size:14px}
+th{color:var(--accent)}
+input,select{background:var(--card);color:var(--text);border:1px solid var(--line);padding:12px;border-radius:5px}
+button{background:var(--accent);color:#080d18;border:0;padding:12px 20px;border-radius:5px;font-weight:bold;cursor:pointer}
+.result{margin-top:18px;color:var(--accent);line-height:1.8}
+.note{font-size:12px;margin-top:30px;border-top:1px solid var(--line);padding-top:20px}
+footer{margin-top:70px;padding:25px 0;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
+@media(max-width:700px){.grid{grid-template-columns:1fr}body{padding:20px 5%}table{font-size:12px}th,td{padding:11px}}
+</style>
+</head>
+<body>
+
+<header>
+ <a class="logo" href="index.html">ronak.</a>
+ <a href="index.html">← Back to portfolio</a>
+</header>
+
+<div class="label">STOCK MARKET / PROJECT 01</div>
+<h1>Stock Market<br><span style="color:#c7f36b">Dashboard.</span></h1>
+<p>An educational dashboard exploring stock market data, company comparisons and market movements.</p>
+
+<section>
+<h2>Market Overview</h2>
+<div class="grid">
+ <div class="card">
+  <small>NIFTY 50</small>
+  <h2>23,450.00</h2>
+  <span class="up">+0.85% ▲</span>
+ </div>
+ <div class="card">
+  <small>SENSEX</small>
+  <h2>77,200.00</h2>
+  <span class="up">+0.62% ▲</span>
+ </div>
+ <div class="card">
+  <small>BANK NIFTY</small>
+  <h2>50,100.00</h2>
+  <span class="down">-0.24% ▼</span>
+ </div>
+</div>
+</section>
+
+<section>
+<h2>Company Watchlist</h2>
+<div style="overflow-x:auto">
+<table>
+<thead>
+<tr><th>Company</th><th>Sample Price</th><th>Daily Change</th></tr>
+</thead>
+<tbody>
+<tr><td>Reliance Industries</td><td>₹1,250</td><td class="up">+1.25%</td></tr>
+<tr><td>HDFC Bank</td><td>₹1,680</td><td class="down">-0.45%</td></tr>
+<tr><td>TCS</td><td>₹3,450</td><td class="up">+0.80%</td></tr>
+<tr><td>Infosys</td><td>₹1,450</td><td class="up">+0.55%</td></tr>
+<tr><td>ITC</td><td>₹420</td><td class="down">-0.20%</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section>
+<h2>Stock Comparison Tool</h2>
+<p>Compare two hypothetical stock prices and their percentage difference.</p>
+<br>
+<input type="number" id="price1" placeholder="First stock price">
+<input type="number" id="price2" placeholder="Second stock price">
+<button onclick="compare()">Compare</button>
+<div class="result" id="result"></div>
+</section>
+
+<section>
+<h2>What this project explores</h2>
+<div class="grid">
+ <div class="card"><h3>Market Research</h3><p>Understanding market indices and company movements.</p></div>
+ <div class="card"><h3>Data Analysis</h3><p>Comparing stock prices and percentage changes.</p></div>
+ <div class="card"><h3>Financial Learning</h3><p>Understanding how market information is presented.</p></div>
+</div>
+</section>
+
+<p class="note">
+<strong>Data disclaimer:</strong> All figures on this demonstration dashboard are fictional sample values for educational purposes. They are not live market data or investment recommendations.
+</p>
+
+<footer>
+© 2026 Ronak Makwana · Educational Project
+</footer>
+
+<script>
+function compare(){
+ const a=Number(document.getElementById("price1").value);
+ const b=Number(document.getElementById("price2").value);
+ const output=document.getElementById("result");
+
+ if(a<=0||b<=0){
+  output.textContent="Please enter two valid positive prices.";
+  return;
+ }
+
+ const difference=Math.abs(a-b);
+ const percentage=(difference/Math.min(a,b))*100;
+
+ output.innerHTML="Price difference: ₹"+difference.toFixed(2)+
+ "<br>Difference relative to the lower price: "+percentage.toFixed(2)+"%";
+}
+</script>
+
+</body>
+</html>
