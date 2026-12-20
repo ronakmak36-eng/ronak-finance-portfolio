@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Technical Analysis Explorer | Ronak Makwana</title>
+
+<style>
+
+:root{
+--bg:#080d18;
+--card:#101a2a;
+--text:#f1f4ec;
+--muted:#9aa6b7;
+--accent:#c7f36b;
+--red:#ff7777;
+--line:#263247;
+}
+
+*{
+box-sizing:border-box;
+margin:0;
+padding:0;
+}
+
+body{
+background:var(--bg);
+color:var(--text);
+font-family:Arial,sans-serif;
+padding:25px 7%;
+}
+
+header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 0;
+border-bottom:1px solid var(--line);
+}
+
+.logo{
+font-size:23px;
+font-weight:bold;
+color:var(--accent);
+text-decoration:none;
+}
+
+a{
+color:var(--accent);
+text-decoration:none;
+}
+
+.label{
+color:var(--accent);
+font-size:12px;
+letter-spacing:2px;
+margin-top:45px;
+}
+
+h1{
+font-size:clamp(35px,6vw,65px);
+margin:18px 0;
+}
+
+p{
+color:var(--muted);
+line-height:1.8;
+}
+
+section{
+margin:50px 0;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:18px;
+margin-top:25px;
+}
+
+.card{
+background:var(--card);
+border:1px solid var(--line);
+padding:25px;
+border-radius:8px;
+}
+
+.card small{
+color:var(--muted);
+}
+
+.card h2{
+font-size:27px;
+margin:15px 0;
+}
+
+.up{
+color:var(--accent);
+}
+
+.down{
+color:var(--red);
+}
+
+.chart-box{
+background:var(--card);
+border:1px solid var(--line);
+padding:22px;
+border-radius:8px;
+margin-top:20px;
+}
+
+canvas{
+width:100%;
+height:300px;
+display:block;
+}
+
+.controls{
+display:flex;
+gap:10px;
+flex-wrap:wrap;
+margin:20px 0;
+}
+
+button,select{
+background:var(--card);
+color:var(--text);
+border:1px solid var(--line);
+padding:11px 17px;
+border-radius:5px;
+cursor:pointer;
+}
+
+button.active{
+background:var(--accent);
+color:#080d18;
+}
+
+.indicator{
+margin-top:15px;
+padding:18px;
+background:var(--card);
+border-left:3px solid var(--accent);
+}
+
+.signal{
+font-size:23px;
+font-weight:bold;
+margin-top:10px;
+}
+
+.note{
+font-size:12px;
+margin-top:30px;
+border-top:1px solid var(--line);
+padding-top:20px;
+}
+
+footer{
+margin-top:70px;
+padding:25px 0;
+border-top:1px solid var(--line);
+color:var(--muted);
+font-size:12px;
+}
+
+@media(max-width:700px){
+
+body{
+padding:20px 5%;
+}
+
+.grid{
+grid-template-columns:1fr;
+}
+
+canvas{
+height:230px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<a class="logo" href="index.html">ronak.</a>
+
+<a href="index.html">← Back to portfolio</a>
+
+</header>
+
+<div class="label">
+TECHNICAL ANALYSIS / PROJECT 02
+</div>
+
+<h1>
+Technical Analysis<br>
+<span style="color:#c7f36b">
+Explorer.
+</span>
+</h1>
+
+<p>
+Explore stock market trends using technical indicators,
+price charts and momentum analysis.
+</p>
+
+
+<!-- STOCK OVERVIEW -->
+
+<section>
+
+<h2>Stock Overview</h2>
+
+<div class="grid">
+
+<div class="card">
+
+<small>COMPANY</small>
+
+<h2>RELIANCE</h2>
+
+<p>Reliance Industries Ltd.</p>
+
+</div>
+
+<div class="card">
+
+<small>DEMO STOCK PRICE</small>
+
+<h2>₹1,250.00</h2>
+
+<span class="up">+1.25% ▲</span>
+
+</div>
+
+<div class="card">
+
+<small>MARKET TREND</small>
+
+<h2 class="up">BULLISH</h2>
+
+<p>Illustrative market trend</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- PRICE CHART -->
+
+<section>
+
+<h2>Interactive Price Chart</h2>
+
+<p>
+Explore hypothetical stock price movements across
+different time periods.
+</p>
+
+<div class="chart-box">
+
+<div class="controls">
+
+<button onclick="changePeriod(30,this)"
+class="active">1M</button>
+
+<button onclick="changePeriod(60,this)">3M</button>
+
+<button onclick="changePeriod(90,this)">6M</button>
+
+<button onclick="changePeriod(120,this)">1Y</button>
+
+</div>
+
+<canvas id="priceChart"></canvas>
+
+</div>
+
+</section>
+
+
+<!-- TECHNICAL INDICATORS -->
+
+<section>
+
+<h2>Technical Indicators</h2>
+
+<div class="grid">
+
+<div class="card">
+
+<small>RELATIVE STRENGTH INDEX</small>
+
+<h2 id="rsi">58.40</h2>
+
+<p id="rsiStatus">Neutral Zone</p>
+
+</div>
+
+<div class="card">
+
+<small>SIMPLE MOVING AVERAGE</small>
+
+<h2 id="sma">₹1,235</h2>
+
+<p>20-period average</p>
+
+</div>
+
+<div class="card">
+
+<small>MACD</small>
+
+<h2 id="macd">+4.25</h2>
+
+<p id="macdStatus">Positive Momentum</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- INDICATOR EXPLORER -->
+
+<section>
+
+<h2>Indicator Explorer</h2>
+
+<p>Select an indicator to understand its purpose.</p>
+
+<div class="controls">
+
+<button onclick="showIndicator('sma')">
+SMA
+</button>
+
+<button onclick="showIndicator('rsi')">
+RSI
+</button>
+
+<button onclick="showIndicator('macd')">
+MACD
+</button>
+
+</div>
+
+<div class="indicator" id="indicatorInfo">
+
+<h3>Simple Moving Average (SMA)</h3>
+
+<p>
+SMA calculates the average closing price over
+a selected number of trading periods.
+
+It helps identify the general direction of a stock trend.
+</p>
+
+</div>
+
+</section>
+
+
+<!-- SIGNALS -->
+
+<section>
+
+<h2>Technical Signals</h2>
+
+<div class="grid">
+
+<div class="card">
+
+<h3>Trend Signal</h3>
+
+<div class="signal up">BUY</div>
+
+<p>Illustrative bullish trend signal.</p>
+
+</div>
+
+<div class="card">
+
+<h3>Momentum Signal</h3>
+
+<div class="signal up">NEUTRAL</div>
+
+<p>Momentum requires further observation.</p>
+
+</div>
+
+<div class="card">
+
+<h3>Overall Analysis</h3>
+
+<div class="signal up">NEUTRAL</div>
+
+<p>Educational technical assessment.</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- LEARNING -->
+
+<section>
+
+<h2>What This Project Explores</h2>
+
+<div class="grid">
+
+<div class="card">
+
+<h3>Trend Analysis</h3>
+
+<p>
+Understanding the direction of stock prices
+using moving averages.
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>Momentum Analysis</h3>
+
+<p>
+Using RSI and MACD to understand
+the strength of price movements.
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>Market Research</h3>
+
+<p>
+Learning how traders interpret
+technical indicators.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<p class="note">
+
+<strong>Disclaimer:</strong>
+
+All stock prices, charts, indicators and trading signals
+displayed on this page are fictional demonstration data
+created for educational purposes.
+
+They are not live market information, financial advice
+or investment recommendations.
+
+</p>
+
+
+<footer>
+
+© 2026 Ronak Makwana · Educational Project
+
+</footer>
+
+
+<script>
+
+// DEMONSTRATION PRICE DATA
+
+let prices=[];
+
+for(let i=0;i<120;i++){
+
+let value=1200+
+i*0.45+
+Math.sin(i*0.35)*18+
+Math.cos(i*0.12)*12;
+
+prices.push(value);
+
+}
+
+
+// CHART DRAWING
+
+function drawChart(count=30){
+
+const canvas=document.getElementById("priceChart");
+
+const ctx=canvas.getContext("2d");
+
+const width=canvas.clientWidth;
+
+const height=300;
+
+canvas.width=width*window.devicePixelRatio;
+canvas.height=height*window.devicePixelRatio;
+
+ctx.scale(
+window.devicePixelRatio,
+window.devicePixelRatio
+);
+
+const data=prices.slice(-count);
+
+const min=Math.min(...data)-10;
+const max=Math.max(...data)+10;
+
+const xStep=width/(data.length-1);
+
+ctx.clearRect(0,0,width,height);
+
+
+// GRID
+
+ctx.strokeStyle="#263247";
+ctx.lineWidth=1;
+
+for(let i=0;i<5;i++){
+
+let y=i*height/4;
+
+ctx.beginPath();
+
+ctx.moveTo(0,y);
+
+ctx.lineTo(width,y);
+
+ctx.stroke();
+
+}
+
+
+// PRICE LINE
+
+ctx.beginPath();
+
+data.forEach((price,i)=>{
+
+let x=i*xStep;
+
+let y=height-
+((price-min)/(max-min))*height;
+
+if(i===0){
+
+ctx.moveTo(x,y);
+
+}else{
+
+ctx.lineTo(x,y);
+
+}
+
+});
+
+ctx.strokeStyle="#c7f36b";
+
+ctx.lineWidth=3;
+
+ctx.stroke();
+
+
+// LAST PRICE POINT
+
+let last=data[data.length-1];
+
+let lastY=height-
+((last-min)/(max-min))*height;
+
+ctx.beginPath();
+
+ctx.arc(width-1,lastY,5,0,Math.PI*2);
+
+ctx.fillStyle="#c7f36b";
+
+ctx.fill();
+
+}
+
+
+// PERIOD SELECTOR
+
+function changePeriod(count,button){
+
+document.querySelectorAll(".controls button")
+.forEach(btn=>btn.classList.remove("active"));
+
+button.classList.add("active");
+
+drawChart(count);
+
+}
+
+
+// INDICATOR EXPLORER
+
+function showIndicator(type){
+
+const box=document.getElementById("indicatorInfo");
+
+const info={
+
+sma:`
+
+<h3>Simple Moving Average (SMA)</h3>
+
+<p>
+SMA calculates the average closing price over
+a selected number of periods.
+
+It helps identify whether a stock is generally
+moving upward or downward.
+</p>
+
+`,
+
+rsi:`
+
+<h3>Relative Strength Index (RSI)</h3>
+
+<p>
+RSI measures the speed and magnitude of recent
+price movements on a scale from 0 to 100.
+
+Above 70: Traditionally considered overbought.
+
+Below 30: Traditionally considered oversold.
+
+Between 30 and 70: Middle range.
+</p>
+
+`,
+
+macd:`
+
+<h3>Moving Average Convergence Divergence (MACD)</h3>
+
+<p>
+MACD compares two exponential moving averages
+to study momentum and potential trend changes.
+
+It is commonly used to identify bullish
+and bearish momentum.
+</p>
+
+`
+
+};
+
+box.innerHTML=info[type];
+
+}
+
+
+// INITIALIZE
+
+drawChart(30);
+
+window.addEventListener("resize",()=>drawChart(30));
+
+</script>
+
+</body>
+</html>
