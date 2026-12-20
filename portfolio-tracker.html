@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Financial Portfolio Tracker | Ronak Makwana</title>
+
+<style>
+:root{
+--bg:#080d18;
+--card:#101a2a;
+--text:#f1f4ec;
+--muted:#9aa6b7;
+--accent:#c7f36b;
+--red:#ff7777;
+--line:#263247;
+}
+
+*{
+box-sizing:border-box;
+margin:0;
+padding:0;
+}
+
+body{
+background:var(--bg);
+color:var(--text);
+font-family:Arial,sans-serif;
+padding:25px 7%;
+}
+
+header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 0;
+border-bottom:1px solid var(--line);
+}
+
+a{
+color:var(--accent);
+text-decoration:none;
+}
+
+.logo{
+font-size:23px;
+font-weight:bold;
+}
+
+.label{
+color:var(--accent);
+font-size:12px;
+letter-spacing:2px;
+margin-top:45px;
+}
+
+h1{
+font-size:clamp(35px,6vw,65px);
+margin:18px 0;
+}
+
+p{
+color:var(--muted);
+line-height:1.8;
+}
+
+section{
+margin:50px 0;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:18px;
+margin-top:25px;
+}
+
+.card{
+background:var(--card);
+border:1px solid var(--line);
+padding:25px;
+border-radius:8px;
+}
+
+.card small{
+color:var(--muted);
+}
+
+.card h2{
+font-size:27px;
+margin:15px 0;
+}
+
+.up{
+color:var(--accent);
+}
+
+.down{
+color:var(--red);
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+background:var(--card);
+margin-top:20px;
+}
+
+th,td{
+padding:16px;
+text-align:left;
+border-bottom:1px solid var(--line);
+font-size:14px;
+}
+
+th{
+color:var(--accent);
+}
+
+input,select{
+background:var(--card);
+color:var(--text);
+border:1px solid var(--line);
+padding:12px;
+border-radius:5px;
+margin:5px;
+}
+
+button{
+background:var(--accent);
+color:#080d18;
+border:0;
+padding:12px 18px;
+border-radius:5px;
+font-weight:bold;
+cursor:pointer;
+margin:5px;
+}
+
+.chart-box{
+background:var(--card);
+border:1px solid var(--line);
+padding:25px;
+border-radius:8px;
+}
+
+canvas{
+width:100%;
+height:250px;
+display:block;
+}
+
+.result{
+margin-top:15px;
+color:var(--accent);
+line-height:1.8;
+}
+
+.note{
+font-size:12px;
+margin-top:30px;
+border-top:1px solid var(--line);
+padding-top:20px;
+}
+
+footer{
+margin-top:70px;
+padding:25px 0;
+border-top:1px solid var(--line);
+color:var(--muted);
+font-size:12px;
+}
+
+@media(max-width:700px){
+body{padding:20px 5%}
+.grid{grid-template-columns:1fr}
+th,td{padding:10px;font-size:12px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<a class="logo" href="index.html">ronak.</a>
+<a href="index.html">← Back to portfolio</a>
+</header>
+
+<div class="label">
+FINANCIAL MANAGEMENT / PROJECT 03
+</div>
+
+<h1>
+Financial Portfolio<br>
+<span style="color:#c7f36b">Tracker.</span>
+</h1>
+
+<p>
+Monitor a hypothetical investment portfolio,
+understand asset allocation and explore
+investment performance.
+</p>
+
+
+<!-- OVERVIEW -->
+
+<section>
+
+<h2>Portfolio Overview</h2>
+
+<div class="grid">
+
+<div class="card">
+<small>TOTAL INVESTMENT</small>
+<h2 id="investment">₹1,00,000</h2>
+<p>Initial invested amount</p>
+</div>
+
+<div class="card">
+<small>CURRENT VALUE</small>
+<h2 id="current">₹1,12,500</h2>
+<p>Demonstration portfolio</p>
+</div>
+
+<div class="card">
+<small>TOTAL PROFIT / LOSS</small>
+<h2 class="up" id="profit">+₹12,500</h2>
+<p id="return">+12.50% return</p>
+</div>
+
+</div>
+
+</section>
+
+
+<!-- HOLDINGS -->
+
+<section>
+
+<h2>Investment Holdings</h2>
+
+<div style="overflow-x:auto">
+
+<table>
+
+<thead>
+<tr>
+<th>Asset</th>
+<th>Type</th>
+<th>Invested</th>
+<th>Current Value</th>
+<th>Profit / Loss</th>
+</tr>
+</thead>
+
+<tbody id="holdings"></tbody>
+
+</table>
+
+</div>
+
+</section>
+
+
+<!-- ADD INVESTMENT -->
+
+<section>
+
+<h2>Add Investment</h2>
+
+<p>
+Add a hypothetical investment to your portfolio.
+</p>
+
+<br>
+
+<input id="assetName" placeholder="Asset name">
+
+<select id="assetType">
+<option value="Stock">Stock</option>
+<option value="Mutual Fund">Mutual Fund</option>
+<option value="Gold">Gold</option>
+<option value="Crypto">Crypto</option>
+</select>
+
+<input id="invested" type="number"
+placeholder="Invested amount">
+
+<input id="currentValue" type="number"
+placeholder="Current value">
+
+<button onclick="addInvestment()">
+Add Investment
+</button>
+
+<div class="result" id="message"></div>
+
+</section>
+
+
+<!-- ASSET ALLOCATION -->
+
+<section>
+
+<h2>Asset Allocation</h2>
+
+<p>
+Explore how your portfolio is distributed
+across different investments.
+</p>
+
+<div class="chart-box">
+
+<canvas id="allocationChart"></canvas>
+
+<div class="result" id="allocationText"></div>
+
+</div>
+
+</section>
+
+
+<!-- PERFORMANCE -->
+
+<section>
+
+<h2>Portfolio Insights</h2>
+
+<div class="grid">
+
+<div class="card">
+<h3>Investment Growth</h3>
+<p id="growth">Your portfolio has grown by 12.50%.</p>
+</div>
+
+<div class="card">
+<h3>Asset Diversification</h3>
+<p>Holding different asset types can help manage investment concentration.</p>
+</div>
+
+<div class="card">
+<h3>Financial Planning</h3>
+<p>Track investments and compare their performance over time.</p>
+</div>
+
+</div>
+
+</section>
+
+
+<p class="note">
+
+<strong>Disclaimer:</strong>
+
+All portfolio figures are fictional demonstration
+values for educational purposes.
+
+This project does not connect to a real brokerage
+account and does not provide investment advice.
+
+</p>
+
+
+<footer>
+© 2026 Ronak Makwana · Educational Project
+</footer>
+
+
+<script>
+
+// SAMPLE PORTFOLIO
+
+let investments=[
+
+{
+name:"Reliance Industries",
+type:"Stock",
+invested:30000,
+current:34500
+},
+
+{
+name:"HDFC Bank",
+type:"Stock",
+invested:25000,
+current:27000
+},
+
+{
+name:"Nifty 50 Fund",
+type:"Mutual Fund",
+invested:20000,
+current:22500
+},
+
+{
+name:"Gold ETF",
+type:"Gold",
+invested:15000,
+current:16500
+},
+
+{
+name:"Bitcoin",
+type:"Crypto",
+invested:10000,
+current:12000
+}
+
+];
+
+
+// CURRENCY FORMAT
+
+function money(value){
+
+return "₹"+value.toLocaleString("en-IN",{
+maximumFractionDigits:2
+});
+
+}
+
+
+// UPDATE PORTFOLIO
+
+function updatePortfolio(){
+
+let invested=0;
+let current=0;
+
+const tbody=document.getElementById("holdings");
+
+tbody.innerHTML="";
+
+investments.forEach((item,index)=>{
+
+invested+=item.invested;
+current+=item.current;
+
+let profit=item.current-item.invested;
+
+let percent=(profit/item.invested)*100;
+
+let row=document.createElement("tr");
+
+row.innerHTML=`
+
+<td>${item.name}</td>
+
+<td>${item.type}</td>
+
+<td>${money(item.invested)}</td>
+
+<td>${money(item.current)}</td>
+
+<td class="${profit>=0?'up':'down'}">
+
+${money(profit)}
+(${percent.toFixed(2)}%)
+
+<button onclick="removeInvestment(${index})">
+Remove
+</button>
+
+</td>
+
+`;
+
+tbody.appendChild(row);
+
+});
+
+let profit=current-invested;
+
+let percent=invested?
+(profit/invested)*100:0;
+
+document.getElementById("investment").textContent=
+money(invested);
+
+document.getElementById("current").textContent=
+money(current);
+
+let profitElement=document.getElementById("profit");
+
+profitElement.textContent=
+(profit>=0?"+":"-")+money(Math.abs(profit));
+
+profitElement.className=profit>=0?"up":"down";
+
+document.getElementById("return").textContent=
+percent.toFixed(2)+"% return";
+
+document.getElementById("growth").textContent=
+"Your portfolio has changed by "+percent.toFixed(2)+"%.";
+
+updateAllocation();
+
+}
+
+
+// ADD INVESTMENT
+
+function addInvestment(){
+
+let name=document.getElementById("assetName").value.trim();
+
+let type=document.getElementById("assetType").value;
+
+let invested=Number(document.getElementById("invested").value);
+
+let current=Number(document.getElementById("currentValue").value);
+
+let message=document.getElementById("message");
+
+if(!name||invested<=0||current<0||
+!Number.isFinite(invested)||!Number.isFinite(current)){
+
+message.textContent="Please enter a name and valid investment values.";
+
+return;
+
+}
+
+investments.push({
+
+name:name,
+type:type,
+invested:invested,
+current:current
+
+});
+
+message.textContent="Investment added successfully!";
+
+document.getElementById("assetName").value="";
+document.getElementById("invested").value="";
+document.getElementById("currentValue").value="";
+
+updatePortfolio();
+
+}
+
+
+// REMOVE INVESTMENT
+
+function removeInvestment(index){
+
+investments.splice(index,1);
+
+updatePortfolio();
+
+}
+
+
+// ASSET ALLOCATION
+
+function updateAllocation(){
+
+const canvas=document.getElementById("allocationChart");
+
+const ctx=canvas.getContext("2d");
+
+const total=investments.reduce(
+(sum,item)=>sum+item.current,0
+);
+
+const types={};
+
+investments.forEach(item=>{
+
+types[item.type]=(types[item.type]||0)+item.current;
+
+});
+
+const width=canvas.clientWidth;
+
+const height=250;
+
+canvas.width=width*window.devicePixelRatio;
+canvas.height=height*window.devicePixelRatio;
+
+ctx.scale(
+window.devicePixelRatio,
+window.devicePixelRatio
+);
+
+ctx.clearRect(0,0,width,height);
+
+let colors=[
+"#c7f36b",
+"#68b7ff",
+"#ff9c70",
+"#bd8cff",
+"#ff7777"
+];
+
+let start=-Math.PI/2;
+
+Object.entries(types).forEach(([type,value],index)=>{
+
+let angle=total?value/total*Math.PI*2:0;
+
+ctx.beginPath();
+
+ctx.moveTo(width/2,height/2);
+
+ctx.arc(
+width/2,
+height/2,
+90,
+start,
+start+angle
+);
+
+ctx.closePath();
+
+ctx.fillStyle=colors[index%colors.length];
+
+ctx.fill();
+
+start+=angle;
+
+});
+
+let text=Object.entries(types).map(
+([type,value])=>
+type+": "+(total?value/total*100:0).toFixed(1)+"%"
+).join(" | ");
+
+document.getElementById("allocationText").textContent=
+text||"No investments available.";
+
+}
+
+
+// INITIALIZE
+
+updatePortfolio();
+
+window.addEventListener("resize",updateAllocation);
+
+</script>
+
+</body>
+</html>
