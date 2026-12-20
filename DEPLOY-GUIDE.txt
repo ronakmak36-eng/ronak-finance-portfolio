@@ -1,0 +1,14 @@
+RONAK MAKWANA PORTFOLIO — PUBLISHING GUIDE
+
+Your portrait is included as ronak-profile.jpg and displayed on the homepage.
+
+To publish this website publicly:
+1. Extract this ZIP on a computer (or use a file manager that can extract ZIPs).
+2. Sign in to Vercel and choose Add New -> Project.
+3. Import a GitHub repository containing these files, OR use Vercel's supported CLI deployment flow.
+4. Set the project framework preset to Other if asked. No build command is needed; the site is static HTML.
+5. Deploy, then copy the public .vercel.app URL.
+
+I cannot sign in to your Vercel account or publish under your account from this chat.
+Before sharing publicly, replace the sample email address in index.html with your real professional email.
+The six projects are student learning projects. Keep that description honest; replace illustrative datasets with cited real data before presenting company-specific conclusions.
