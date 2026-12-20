@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Business Analytics Dashboard | Ronak Makwana</title>
+
+<style>
+
+:root{
+--bg:#080d18;
+--card:#101a2a;
+--text:#f1f4ec;
+--muted:#9aa6b7;
+--accent:#c7f36b;
+--red:#ff7777;
+--line:#263247;
+}
+
+*{
+box-sizing:border-box;
+margin:0;
+padding:0;
+}
+
+body{
+background:var(--bg);
+color:var(--text);
+font-family:Arial,sans-serif;
+padding:25px 7%;
+}
+
+header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 0;
+border-bottom:1px solid var(--line);
+}
+
+.logo{
+font-size:23px;
+font-weight:bold;
+}
+
+a{
+color:var(--accent);
+text-decoration:none;
+}
+
+.label{
+color:var(--accent);
+font-size:12px;
+letter-spacing:2px;
+margin-top:45px;
+}
+
+h1{
+font-size:clamp(35px,6vw,65px);
+margin:18px 0;
+}
+
+p{
+color:var(--muted);
+line-height:1.8;
+}
+
+section{
+margin:50px 0;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:18px;
+margin-top:25px;
+}
+
+.card{
+background:var(--card);
+border:1px solid var(--line);
+padding:23px;
+border-radius:8px;
+}
+
+.card small{
+color:var(--muted);
+}
+
+.card h2{
+font-size:27px;
+margin:15px 0;
+}
+
+.up{
+color:var(--accent);
+}
+
+.down{
+color:var(--red);
+}
+
+.chart-box{
+background:var(--card);
+border:1px solid var(--line);
+padding:22px;
+border-radius:8px;
+margin-top:20px;
+}
+
+canvas{
+width:100%;
+height:280px;
+display:block;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+background:var(--card);
+margin-top:20px;
+}
+
+th,td{
+padding:16px;
+text-align:left;
+border-bottom:1px solid var(--line);
+font-size:14px;
+}
+
+th{
+color:var(--accent);
+}
+
+input{
+background:var(--card);
+color:var(--text);
+border:1px solid var(--line);
+padding:12px;
+border-radius:5px;
+margin:5px;
+}
+
+button{
+background:var(--accent);
+color:#080d18;
+border:0;
+padding:12px 18px;
+border-radius:5px;
+font-weight:bold;
+cursor:pointer;
+margin:5px;
+}
+
+.result{
+color:var(--accent);
+margin-top:18px;
+line-height:1.8;
+}
+
+.note{
+font-size:12px;
+margin-top:30px;
+border-top:1px solid var(--line);
+padding-top:20px;
+}
+
+footer{
+margin-top:70px;
+padding:25px 0;
+border-top:1px solid var(--line);
+color:var(--muted);
+font-size:12px;
+}
+
+@media(max-width:850px){
+
+.grid{
+grid-template-columns:repeat(2,1fr);
+}
+
+}
+
+@media(max-width:550px){
+
+body{
+padding:20px 5%;
+}
+
+.grid{
+grid-template-columns:1fr;
+}
+
+th,td{
+padding:10px;
+font-size:12px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<a class="logo" href="index.html">ronak.</a>
+
+<a href="index.html">← Back to portfolio</a>
+
+</header>
+
+
+<div class="label">
+BUSINESS INTELLIGENCE / PROJECT 05
+</div>
+
+
+<h1>
+Business Analytics<br>
+<span style="color:#c7f36b">
+Dashboard.
+</span>
+</h1>
+
+
+<p>
+Explore business performance through revenue analysis,
+sales tracking, customer insights and interactive
+business intelligence tools.
+</p>
+
+
+<!-- BUSINESS OVERVIEW -->
+
+<section>
+
+<h2>Business Overview</h2>
+
+<div class="grid">
+
+<div class="card">
+
+<small>TOTAL REVENUE</small>
+
+<h2>₹25.8L</h2>
+
+<span class="up">+18.5% ▲</span>
+
+</div>
+
+
+<div class="card">
+
+<small>TOTAL SALES</small>
+
+<h2>4,850</h2>
+
+<span class="up">+12.8% ▲</span>
+
+</div>
+
+
+<div class="card">
+
+<small>TOTAL CUSTOMERS</small>
+
+<h2>3,200</h2>
+
+<span class="up">+9.5% ▲</span>
+
+</div>
+
+
+<div class="card">
+
+<small>AVERAGE ORDER VALUE</small>
+
+<h2>₹532</h2>
+
+<span class="up">+5.2% ▲</span>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- REVENUE ANALYSIS -->
+
+<section>
+
+<h2>Monthly Revenue Analysis</h2>
+
+<p>
+Explore the business revenue generated
+during different months.
+</p>
+
+<div class="chart-box">
+
+<canvas id="revenueChart"></canvas>
+
+</div>
+
+</section>
+
+
+<!-- SALES TABLE -->
+
+<section>
+
+<h2>Product Performance</h2>
+
+<div style="overflow-x:auto">
+
+<table>
+
+<thead>
+
+<tr>
+<th>Product</th>
+<th>Units Sold</th>
+<th>Revenue</th>
+<th>Performance</th>
+</tr>
+
+</thead>
+
+<tbody>
+
+<tr>
+<td>Electronics</td>
+<td>1,250</td>
+<td>₹8,50,000</td>
+<td class="up">Excellent</td>
+</tr>
+
+<tr>
+<td>Fashion</td>
+<td>1,800</td>
+<td>₹6,20,000</td>
+<td class="up">Good</td>
+</tr>
+
+<tr>
+<td>Home & Living</td>
+<td>950</td>
+<td>₹5,30,000</td>
+<td class="up">Good</td>
+</tr>
+
+<tr>
+<td>Accessories</td>
+<td>850</td>
+<td>₹3,80,000</td>
+<td class="down">Average</td>
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+</section>
+
+
+<!-- CUSTOMER INSIGHTS -->
+
+<section>
+
+<h2>Customer Insights</h2>
+
+<div class="grid">
+
+<div class="card">
+
+<h3>New Customers</h3>
+
+<h2>1,250</h2>
+
+<p>Recently acquired customers.</p>
+
+</div>
+
+
+<div class="card">
+
+<h3>Returning Customers</h3>
+
+<h2>1,950</h2>
+
+<p>Customers making repeat purchases.</p>
+
+</div>
+
+
+<div class="card">
+
+<h3>Customer Retention</h3>
+
+<h2>68.5%</h2>
+
+<p>Illustrative retention rate.</p>
+
+</div>
+
+
+<div class="card">
+
+<h3>Customer Satisfaction</h3>
+
+<h2>92%</h2>
+
+<p>Sample satisfaction score.</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- SALES CALCULATOR -->
+
+<section>
+
+<h2>Business Revenue Calculator</h2>
+
+<p>
+Calculate your expected revenue using
+product price and quantity sold.
+</p>
+
+<br>
+
+<input
+type="number"
+id="price"
+placeholder="Product price (₹)"
+>
+
+<input
+type="number"
+id="quantity"
+placeholder="Quantity sold"
+>
+
+<button onclick="calculateRevenue()">
+
+Calculate Revenue
+
+</button>
+
+<div class="result" id="revenueResult"></div>
+
+</section>
+
+
+<!-- BUSINESS GROWTH -->
+
+<section>
+
+<h2>Business Growth Insights</h2>
+
+<div class="grid">
+
+<div class="card">
+
+<h3>Revenue Growth</h3>
+
+<p>
+Monitor monthly revenue to understand
+business expansion.
+</p>
+
+</div>
+
+
+<div class="card">
+
+<h3>Sales Performance</h3>
+
+<p>
+Identify top-selling products and
+improve sales strategies.
+</p>
+
+</div>
+
+
+<div class="card">
+
+<h3>Customer Behaviour</h3>
+
+<p>
+Understand customer purchasing patterns
+and retention.
+</p>
+
+</div>
+
+
+<div class="card">
+
+<h3>Business Strategy</h3>
+
+<p>
+Use data-driven insights to improve
+business decisions.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- DISCLAIMER -->
+
+<p class="note">
+
+<strong>Data Disclaimer:</strong>
+
+All revenue, sales, customer and business
+performance figures displayed on this dashboard
+are fictional demonstration data.
+
+This is an educational business analytics project
+and is not connected to any real company
+or business database.
+
+</p>
+
+
+<footer>
+
+© 2026 Ronak Makwana · Educational Project
+
+</footer>
+
+
+<script>
+
+// MONTHLY REVENUE DATA
+
+const months=[
+"Jan","Feb","Mar","Apr",
+"May","Jun","Jul","Aug",
+"Sep","Oct","Nov","Dec"
+];
+
+const revenue=[
+120,145,135,170,
+190,180,210,225,
+205,240,260,285
+];
+
+
+// DRAW REVENUE CHART
+
+function drawChart(){
+
+const canvas=document.getElementById("revenueChart");
+
+const ctx=canvas.getContext("2d");
+
+const width=canvas.clientWidth;
+
+const height=280;
+
+canvas.width=width*window.devicePixelRatio;
+
+canvas.height=height*window.devicePixelRatio;
+
+ctx.scale(
+window.devicePixelRatio,
+window.devicePixelRatio
+);
+
+ctx.clearRect(0,0,width,height);
+
+const max=320;
+
+const gap=width/12;
+
+const barWidth=Math.min(35,gap*0.55);
+
+
+// GRID LINES
+
+ctx.strokeStyle="#263247";
+
+for(let i=0;i<5;i++){
+
+let y=220-i*50;
+
+ctx.beginPath();
+
+ctx.moveTo(0,y);
+
+ctx.lineTo(width,y);
+
+ctx.stroke();
+
+}
+
+
+// BARS
+
+revenue.forEach((value,index)=>{
+
+let barHeight=(value/max)*200;
+
+let x=index*gap+gap/2-barWidth/2;
+
+let y=220-barHeight;
+
+ctx.fillStyle="#c7f36b";
+
+ctx.fillRect(
+x,y,barWidth,barHeight
+);
+
+ctx.fillStyle="#9aa6b7";
+
+ctx.font="11px Arial";
+
+ctx.textAlign="center";
+
+ctx.fillText(
+months[index],
+x+barWidth/2,
+245
+);
+
+});
+
+}
+
+
+// REVENUE CALCULATOR
+
+function calculateRevenue(){
+
+const price=Number(
+document.getElementById("price").value
+);
+
+const quantity=Number(
+document.getElementById("quantity").value
+);
+
+const output=document.getElementById("revenueResult");
+
+if(!Number.isFinite(price)||
+!Number.isFinite(quantity)||
+price<=0||quantity<=0||
+!Number.isInteger(quantity)){
+
+output.textContent=
+"Please enter a valid positive price and whole-number quantity.";
+
+return;
+
+}
+
+const total=price*quantity;
+
+output.innerHTML=
+
+"Total Revenue: ₹"+
+total.toLocaleString("en-IN");
+
+}
+
+
+// INITIALIZE
+
+drawChart();
+
+window.addEventListener("resize",drawChart);
+
+</script>
+
+</body>
+</html>
