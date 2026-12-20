@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Digital Marketing Dashboard | Ronak Makwana</title>
+
+<style>
+
+:root{
+--bg:#080d18;
+--card:#101a2a;
+--text:#f1f4ec;
+--muted:#9aa6b7;
+--accent:#c7f36b;
+--red:#ff7777;
+--line:#263247;
+}
+
+*{
+box-sizing:border-box;
+margin:0;
+padding:0;
+}
+
+body{
+background:var(--bg);
+color:var(--text);
+font-family:Arial,sans-serif;
+padding:25px 7%;
+}
+
+header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 0;
+border-bottom:1px solid var(--line);
+}
+
+.logo{
+font-size:23px;
+font-weight:bold;
+}
+
+a{
+color:var(--accent);
+text-decoration:none;
+}
+
+.label{
+color:var(--accent);
+font-size:12px;
+letter-spacing:2px;
+margin-top:45px;
+}
+
+h1{
+font-size:clamp(35px,6vw,65px);
+margin:18px 0;
+}
+
+p{
+color:var(--muted);
+line-height:1.8;
+}
+
+section{
+margin:50px 0;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:18px;
+margin-top:25px;
+}
+
+.card{
+background:var(--card);
+border:1px solid var(--line);
+padding:23px;
+border-radius:8px;
+}
+
+.card small{
+color:var(--muted);
+}
+
+.card h2{
+font-size:27px;
+margin:15px 0;
+}
+
+.up{
+color:var(--accent);
+}
+
+.down{
+color:var(--red);
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+background:var(--card);
+margin-top:20px;
+}
+
+th,td{
+padding:16px;
+text-align:left;
+border-bottom:1px solid var(--line);
+font-size:14px;
+}
+
+th{
+color:var(--accent);
+}
+
+.chart-box{
+background:var(--card);
+border:1px solid var(--line);
+padding:22px;
+border-radius:8px;
+margin-top:20px;
+}
+
+canvas{
+width:100%;
+height:260px;
+display:block;
+}
+
+input,select{
+background:var(--card);
+color:var(--text);
+border:1px solid var(--line);
+padding:12px;
+border-radius:5px;
+margin:5px;
+}
+
+button{
+background:var(--accent);
+color:#080d18;
+border:0;
+padding:12px 18px;
+border-radius:5px;
+font-weight:bold;
+cursor:pointer;
+margin:5px;
+}
+
+.result{
+color:var(--accent);
+margin-top:18px;
+line-height:1.8;
+}
+
+.note{
+font-size:12px;
+margin-top:30px;
+border-top:1px solid var(--line);
+padding-top:20px;
+}
+
+footer{
+margin-top:70px;
+padding:25px 0;
+border-top:1px solid var(--line);
+color:var(--muted);
+font-size:12px;
+}
+
+@media(max-width:850px){
+.grid{
+grid-template-columns:repeat(2,1fr);
+}
+}
+
+@media(max-width:550px){
+body{padding:20px 5%}
+.grid{grid-template-columns:1fr}
+th,td{padding:10px;font-size:12px}
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<a class="logo" href="index.html">ronak.</a>
+
+<a href="index.html">← Back to portfolio</a>
+
+</header>
+
+<div class="label">
+DIGITAL MARKETING / PROJECT 04
+</div>
+
+<h1>
+Digital Marketing<br>
+<span style="color:#c7f36b">Dashboard.</span>
+</h1>
+
+<p>
+Explore digital marketing performance, social media
+engagement, advertising campaigns and business growth
+through an interactive analytics dashboard.
+</p>
+
+
+<!-- OVERVIEW -->
+
+<section>
+
+<h2>Marketing Overview</h2>
+
+<div class="grid">
+
+<div class="card">
+
+<small>TOTAL IMPRESSIONS</small>
+
+<h2>1.25M</h2>
+
+<span class="up">+18.5% ▲</span>
+
+</div>
+
+<div class="card">
+
+<small>TOTAL REACH</small>
+
+<h2>850K</h2>
+
+<span class="up">+12.4% ▲</span>
+
+</div>
+
+<div class="card">
+
+<small>TOTAL CLICKS</small>
+
+<h2>42,500</h2>
+
+<span class="up">+9.8% ▲</span>
+
+</div>
+
+<div class="card">
+
+<small>CONVERSIONS</small>
+
+<h2>3,250</h2>
+
+<span class="up">+15.2% ▲</span>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- CAMPAIGN PERFORMANCE -->
+
+<section>
+
+<h2>Campaign Performance</h2>
+
+<p>
+Compare marketing campaigns using their reach,
+clicks and conversion performance.
+</p>
+
+<div style="overflow-x:auto">
+
+<table>
+
+<thead>
+
+<tr>
+<th>Campaign</th>
+<th>Platform</th>
+<th>Impressions</th>
+<th>Clicks</th>
+<th>Conversions</th>
+</tr>
+
+</thead>
+
+<tbody>
+
+<tr>
+<td>Summer Sale</td>
+<td>Instagram</td>
+<td>250,000</td>
+<td>12,500</td>
+<td>850</td>
+</tr>
+
+<tr>
+<td>Brand Awareness</td>
+<td>Facebook</td>
+<td>320,000</td>
+<td>9,800</td>
+<td>620</td>
+</tr>
+
+<tr>
+<td>Product Launch</td>
+<td>YouTube</td>
+<td>400,000</td>
+<td>14,200</td>
+<td>1,100</td>
+</tr>
+
+<tr>
+<td>Business Growth</td>
+<td>LinkedIn</td>
+<td>280,000</td>
+<td>6,000</td>
+<td>680</td>
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+</section>
+
+
+<!-- SOCIAL MEDIA -->
+
+<section>
+
+<h2>Social Media Analytics</h2>
+
+<div class="grid">
+
+<div class="card">
+
+<h3>Instagram</h3>
+
+<h2>45.2K</h2>
+
+<p>Followers</p>
+
+<span class="up">+12.5%</span>
+
+</div>
+
+<div class="card">
+
+<h3>Facebook</h3>
+
+<h2>32.8K</h2>
+
+<p>Followers</p>
+
+<span class="up">+8.4%</span>
+
+</div>
+
+<div class="card">
+
+<h3>YouTube</h3>
+
+<h2>28.5K</h2>
+
+<p>Subscribers</p>
+
+<span class="up">+15.8%</span>
+
+</div>
+
+<div class="card">
+
+<h3>LinkedIn</h3>
+
+<h2>18.6K</h2>
+
+<p>Followers</p>
+
+<span class="up">+10.2%</span>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- AUDIENCE -->
+
+<section>
+
+<h2>Audience Insights</h2>
+
+<div class="grid">
+
+<div class="card">
+
+<h3>Age Group</h3>
+
+<h2>18–24</h2>
+
+<p>Largest audience segment</p>
+
+</div>
+
+<div class="card">
+
+<h3>Top Location</h3>
+
+<h2>India</h2>
+
+<p>Primary audience market</p>
+
+</div>
+
+<div class="card">
+
+<h3>Engagement Rate</h3>
+
+<h2>6.8%</h2>
+
+<p>Average engagement</p>
+
+</div>
+
+<div class="card">
+
+<h3>Device</h3>
+
+<h2>Mobile</h2>
+
+<p>Most-used device category</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- ROI CALCULATOR -->
+
+<section>
+
+<h2>Marketing ROI Calculator</h2>
+
+<p>
+Calculate the return generated by a hypothetical
+marketing campaign.
+</p>
+
+<br>
+
+<input
+type="number"
+id="spend"
+placeholder="Marketing spend (₹)"
+>
+
+<input
+type="number"
+id="revenue"
+placeholder="Revenue generated (₹)"
+>
+
+<button onclick="calculateROI()">
+Calculate ROI
+</button>
+
+<div class="result" id="roiResult"></div>
+
+</section>
+
+
+<!-- CHART -->
+
+<section>
+
+<h2>Campaign Analytics</h2>
+
+<p>
+Visual representation of hypothetical campaign
+performance.
+</p>
+
+<div class="chart-box">
+
+<canvas id="campaignChart"></canvas>
+
+</div>
+
+</section>
+
+
+<!-- INSIGHTS -->
+
+<section>
+
+<h2>Marketing Insights</h2>
+
+<div class="grid">
+
+<div class="card">
+
+<h3>Audience Targeting</h3>
+
+<p>
+Identify your audience and create campaigns
+that match their interests.
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>Content Strategy</h3>
+
+<p>
+Consistent and valuable content can improve
+audience engagement.
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>Performance Tracking</h3>
+
+<p>
+Monitor impressions, clicks and conversions
+to understand campaign effectiveness.
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>Business Growth</h3>
+
+<p>
+Use marketing analytics to identify opportunities
+for improving business performance.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<p class="note">
+
+<strong>Data Disclaimer:</strong>
+
+All marketing statistics, audience figures,
+campaign results and social media metrics displayed
+on this dashboard are fictional demonstration data.
+
+This is an educational project and is not connected
+to real advertising or social media accounts.
+
+</p>
+
+
+<footer>
+
+© 2026 Ronak Makwana · Educational Project
+
+</footer>
+
+
+<script>
+
+// MARKETING ROI CALCULATOR
+
+function calculateROI(){
+
+const spend=Number(
+document.getElementById("spend").value
+);
+
+const revenue=Number(
+document.getElementById("revenue").value
+);
+
+const output=document.getElementById("roiResult");
+
+if(!Number.isFinite(spend)||
+!Number.isFinite(revenue)||
+spend<=0||revenue<0){
+
+output.textContent=
+"Please enter a valid positive marketing spend and non-negative revenue.";
+
+return;
+
+}
+
+const roi=((revenue-spend)/spend)*100;
+
+output.innerHTML=
+"Marketing ROI: "+roi.toFixed(2)+"%"+
+"<br>Net return: ₹"+
+(revenue-spend).toLocaleString("en-IN");
+
+}
+
+
+// CAMPAIGN CHART
+
+function drawChart(){
+
+const canvas=document.getElementById("campaignChart");
+
+const ctx=canvas.getContext("2d");
+
+const width=canvas.clientWidth;
+
+const height=260;
+
+canvas.width=width*window.devicePixelRatio;
+
+canvas.height=height*window.devicePixelRatio;
+
+ctx.scale(
+window.devicePixelRatio,
+window.devicePixelRatio
+);
+
+ctx.clearRect(0,0,width,height);
+
+const values=[250,320,400,280];
+
+const labels=[
+"Instagram",
+"Facebook",
+"YouTube",
+"LinkedIn"
+];
+
+const max=450;
+
+const barWidth=Math.min(55,width/9);
+
+const gap=width/4;
+
+values.forEach((value,index)=>{
+
+const x=index*gap+gap/2-barWidth/2;
+
+const barHeight=(value/max)*180;
+
+const y=205-barHeight;
+
+ctx.fillStyle="#c7f36b";
+
+ctx.fillRect(
+x,y,barWidth,barHeight
+);
+
+ctx.fillStyle="#9aa6b7";
+
+ctx.font="12px Arial";
+
+ctx.textAlign="center";
+
+ctx.fillText(
+labels[index],
+x+barWidth/2,
+230
+);
+
+ctx.fillStyle="#f1f4ec";
+
+ctx.fillText(
+value+"K",
+x+barWidth/2,
+y-10
+);
+
+});
+
+}
+
+drawChart();
+
+window.addEventListener("resize",drawChart);
+
+</script>
+
+</body>
+</html>
