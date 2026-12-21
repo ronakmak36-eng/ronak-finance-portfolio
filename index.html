@@ -1003,6 +1003,150 @@ footer a:hover {
         scroll-behavior: auto !important;
     }
 }
+    /* ===== PREMIUM 3D PLANET ===== */
+
+.planet-scene {
+  position: absolute;
+  width: clamp(270px, 42vw, 570px);
+  aspect-ratio: 1;
+  right: 3%;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.planet-core {
+  position: absolute;
+  width: 48%;
+  aspect-ratio: 1;
+  left: 26%;
+  top: 26%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 30% 25%, #d9f6ad, transparent 12%),
+    radial-gradient(circle at 35% 30%, #c5ed65, #398b78 40%, #102c3a 80%);
+  box-shadow:
+    inset -28px -20px 45px rgba(0,0,0,.65),
+    0 0 45px rgba(125,205,130,.3),
+    0 0 110px rgba(68,160,150,.2);
+  animation: planetFloat 7s ease-in-out infinite;
+}
+
+.planet-core::before {
+  content: "";
+  position: absolute;
+  inset: -8%;
+  border-radius: 50%;
+  border: 1px solid rgba(197,237,101,.4);
+  box-shadow: 0 0 25px rgba(197,237,101,.2);
+}
+
+.planet-glow {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: linear-gradient(125deg, transparent 35%, rgba(255,255,255,.15), transparent 65%);
+}
+
+.planet-ring {
+  position: absolute;
+  width: 90%;
+  height: 30%;
+  left: 5%;
+  top: 35%;
+  border: 2px solid rgba(197,237,101,.7);
+  border-left-color: transparent;
+  border-radius: 50%;
+  transform: rotate(-24deg);
+  animation: ringTurn 16s linear infinite;
+}
+
+.planet-orbit {
+  position: absolute;
+  inset: 8%;
+  border: 1px solid rgba(185,220,205,.2);
+  border-radius: 50%;
+}
+
+.orbit-one {
+  transform: rotate(58deg) scaleY(.58);
+}
+
+.orbit-two {
+  inset: 1%;
+  transform: rotate(-38deg) scaleY(.38);
+  border-color: rgba(197,237,101,.2);
+}
+
+.planet-moon {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 25%, #d9e5c4, #718b79, #263d3c);
+  box-shadow: 0 0 13px rgba(197,237,101,.3);
+  animation: moonFloat 7s ease-in-out infinite;
+}
+
+.moon-one {
+  width: 13px;
+  height: 13px;
+  top: 17%;
+  left: 22%;
+}
+
+.moon-two {
+  width: 8px;
+  height: 8px;
+  top: 72%;
+  right: 12%;
+  animation-delay: -2s;
+}
+
+.moon-three {
+  width: 17px;
+  height: 17px;
+  bottom: 17%;
+  left: 19%;
+  animation-delay: -4s;
+}
+
+.moon-four {
+  width: 6px;
+  height: 6px;
+  top: 19%;
+  right: 18%;
+  animation-delay: -3s;
+}
+
+@keyframes planetFloat {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -13px; }
+}
+
+@keyframes ringTurn {
+  from { rotate: 0deg; }
+  to { rotate: 360deg; }
+}
+
+@keyframes moonFloat {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 9px -12px; }
+}
+
+@media (max-width: 800px) {
+  .planet-scene {
+    width: 75vw;
+    right: -12%;
+    top: 42%;
+    opacity: .4;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .planet-scene * {
+    animation: none !important;
+  }
+}
 </style>
 </head>
 
@@ -1056,6 +1200,18 @@ footer a:hover {
 <header class="hero">
 
     <div class="hero-decoration"></div>
+    <div class="planet-scene" aria-hidden="true">
+  <div class="planet-orbit orbit-one"></div>
+  <div class="planet-orbit orbit-two"></div>
+  <div class="planet-ring"></div>
+  <div class="planet-core">
+    <div class="planet-glow"></div>
+  </div>
+  <span class="planet-moon moon-one"></span>
+  <span class="planet-moon moon-two"></span>
+  <span class="planet-moon moon-three"></span>
+  <span class="planet-moon moon-four"></span>
+</div>
 
     <div class="hero-top">
         <div class="eyebrow hero-animate">PERSONAL PORTFOLIO / 2026</div>
