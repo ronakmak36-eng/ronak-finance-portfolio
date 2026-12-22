@@ -1,29 +1,122 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Company Financial Health Explorer — Ronak Makwana</title><meta name="description" content="Financial ratio explorer for profitability, liquidity and leverage using sample inputs."><link rel="stylesheet" href="site-fx.css"><style>
-.page-hero .lede{max-width:800px}.back{display:inline-block;color:var(--muted);font-size:13px;margin-top:20px}.back:hover{color:var(--lime)}
-.content{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:35px;padding:25px 0 40px}
-.main-panel,.side-panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:26px}
-.main-panel h2{font-size:25px;margin:26px 0 12px}.main-panel>h2:first-of-type{margin-top:5px}.main-panel p,.main-panel li{color:#bdc9d2;line-height:1.75;font-size:15px}
-.side-panel{height:max-content}.side-panel h3{font-size:14px;margin-top:0}.side-panel p{font-size:13px;color:var(--muted);line-height:1.65}
-.label{font:10px ui-monospace,monospace;letter-spacing:.13em;color:var(--lime);text-transform:uppercase}
-.formgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:20px 0}
-label{display:block;color:var(--muted);font-size:12px;margin-bottom:7px}
-input{width:100%;background:#09111e;border:1px solid var(--line);border-radius:9px;color:var(--ink);padding:12px;font:15px inherit}
-button{border:0;border-radius:9px;background:var(--lime);color:#14200e;padding:12px 17px;font-weight:750;cursor:pointer}
-.result{background:#09111e;border:1px solid var(--line);border-radius:12px;padding:18px;margin-top:16px}
-.result strong{font-size:28px;color:var(--lime);display:block;letter-spacing:-.04em}.result small{color:var(--muted)}
-.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0}.metric{background:#09111e;border:1px solid var(--line);border-radius:10px;padding:14px}.metric b{display:block;font-size:20px;color:var(--lime)}.metric span{font-size:11px;color:var(--muted)}
-table{width:100%;border-collapse:collapse;margin:14px 0;font-size:13px}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line)}th{color:var(--lime);font-weight:600}td{color:#c1ccd5}
-.bar{height:8px;border-radius:4px;background:var(--lime);min-width:2px}.tw{overflow-x:auto}
-code{display:block;background:#09111e;border:1px solid var(--line);border-radius:10px;padding:14px;color:var(--cyan);font:13px ui-monospace,monospace;overflow-x:auto;margin:12px 0}
-.note{border-left:3px solid var(--orange);padding:12px 15px;background:#1a202b;color:#c5cdd4;font-size:13px;line-height:1.6;margin:18px 0}
-@media(max-width:760px){.content{grid-template-columns:1fr}.metrics{grid-template-columns:1fr}.formgrid{grid-template-columns:1fr}}
-</style></head><body><div class="wrap">
-<header><a class="brand" href="index.html">ronak<b>.</b></a><nav><a href="index.html#work">Projects</a><a href="lab.html">Lab</a><a href="learning.html">Learning</a><a href="index.html#contact">Contact</a></nav><span class="pill">Learning portfolio</span></header>
-<div class="page-hero"><div class="eyebrow">01 / FINANCIAL ANALYSIS / RONAK MAKWANA</div><h1>Company Financial Health Explorer</h1><p class="lede">Enter figures from a company's financial statements and see the key ratios with plain-language meanings.</p><a class="back" href="index.html#work">← Back to all projects</a></div>
-<div class="content"><main class="main-panel"><div class="label">01 / Financial analysis</div><h2>Numbers into meaning.</h2><p>Type in figures from an annual report (all in the same unit, such as ₹). The values below are <b>sample numbers, not a real company</b>.</p><div class="formgrid"><div><label>Revenue</label><input id="rev" type="number" value="50000000" min="0"></div><div><label>Operating profit</label><input id="op" type="number" value="6000000" min="0"></div><div><label>Net profit</label><input id="ni" type="number" value="4000000" min="0"></div><div><label>Total assets</label><input id="ta" type="number" value="60000000" min="0"></div><div><label>Current assets</label><input id="ca" type="number" value="20000000" min="0"></div><div><label>Current liabilities</label><input id="cl" type="number" value="12000000" min="0"></div><div><label>Total debt</label><input id="debt" type="number" value="15000000" min="0"></div><div><label>Shareholders' equity</label><input id="eq" type="number" value="30000000" min="0"></div><div><label>Interest expense</label><input id="int" type="number" value="1000000" min="0"></div></div><button onclick="run()">Analyse</button><h2>Ratios</h2><div class="tw"><table><thead><tr><th>Ratio</th><th>Value</th><th>What it tells you</th></tr></thead><tbody id="rows"></tbody></table></div><span data-deep></span><h2>The three financial statements</h2><ul><li><b>Income statement:</b> revenue, costs and profit over a period.</li><li><b>Balance sheet:</b> what the company owns (assets), owes (liabilities) and the difference (equity) on one date.</li><li><b>Cash flow statement:</b> how cash moved in and out through operations, investing and financing.</li></ul><p>The explorer uses figures from the first two. A profitable company can still run short of cash, which is why the cash flow statement is worth reading as a next step.</p><h2>Reading each ratio, using the sample numbers</h2><p>The sample company has revenue of ₹5 crore, operating profit ₹60 lakh, net profit ₹40 lakh, total assets ₹6 crore, current assets ₹2 crore, current liabilities ₹1.2 crore, debt ₹1.5 crore, equity ₹3 crore and interest expense ₹10 lakh.</p><ul><li><b>Net profit margin = net profit ÷ revenue = 8%.</b> Out of every ₹100 of sales, ₹8 is left as profit after all costs.</li><li><b>Operating margin = operating profit ÷ revenue = 12%.</b> Profit from the core business before interest and tax. Comparing it with net margin shows how much financing costs and tax take.</li><li><b>Return on equity = net profit ÷ equity = 13.3%.</b> The profit earned for each rupee of shareholders' money.</li><li><b>Return on assets = net profit ÷ total assets = 6.7%.</b> How well all assets, however financed, are used to produce profit.</li><li><b>Current ratio = current assets ÷ current liabilities = 1.67x.</b> The company has ₹1.67 of short-term assets for every ₹1 it must pay soon.</li><li><b>Debt-to-equity = debt ÷ equity = 0.50x.</b> The company has ₹0.50 of debt for every ₹1 of equity.</li><li><b>Interest coverage = operating profit ÷ interest = 6.0x.</b> Operating profit covers interest costs six times over.</li></ul><h2>How to interpret ratios sensibly</h2><ul><li>Compare with the same company's earlier years to see direction.</li><li>Compare with similar companies in the same industry. A supermarket and a software firm have very different normal margins.</li><li>Read ratios together. High return on equity with very high debt is a different story from the same return with low debt.</li></ul><h2>Where the numbers come from</h2><p>Listed companies publish annual reports and filings on their own websites and through stock exchange disclosures. Use the same unit (for example ₹ or ₹ crore) for every figure you enter.</p><h2>Common mistakes</h2><ul><li>Mixing units, for example revenue in crore and profit in lakh.</li><li>Judging a company from one year.</li><li>Using a ratio with no peer or historical comparison.</li><li>Treating ratios as a buy or sell signal.</li></ul><h2>Frequently asked questions</h2><p><b style="color:var(--ink)">What is a good current ratio?</b></p><p>There is no universal answer. Above 1x means current assets exceed current liabilities, but the right level depends on the industry and on how quickly the company turns stock into cash.</p><p><b style="color:var(--ink)">Why is net profit sometimes very different from cash?</b></p><p>Profit follows accounting rules. Cash follows actual payments and receipts. Timing differences can make them diverge.</p><div class="note"><b>Key takeaways</b><br>• Ratios turn long statements into a few comparable numbers.<br>• Always compare over time and against peers.<br>• No single ratio gives the full picture.</div><h2>Problem</h2><p>Financial statements are long. Ratios turn them into a few numbers that describe profitability, short-term strength and debt.</p><h2>Approach</h2><ul><li><b>Profitability:</b> net margin, operating margin, return on equity, return on assets.</li><li><b>Liquidity:</b> current ratio.</li><li><b>Leverage:</b> debt-to-equity and interest coverage.</li></ul><p>Good values differ by industry, so compare a company with its own history and similar companies.</p><h2>Limits</h2><ul><li>One year of data only, with no trends.</li><li>Ratios depend on accounting choices and on the industry.</li></ul><h2>What I learned</h2><p><i>Building this project helped me understand how to evaluate a company's financial health using key financial indicators. I learned about revenue, expenses, profitability, assets, liabilities and financial ratios. I also improved my ability to interpret financial data and understand how financial performance helps assess a company's stability and growth potential..</i></p><div class="note">Educational tool. Sample figures are illustrative. This is not a recommendation to buy or sell any security.</div><script>var $=function(i){return document.getElementById(i)};function fmt(x){return (x<0?"-":"")+"₹"+Math.abs(Math.round(x)).toLocaleString("en-IN")}
-function run(){var g=function(i){return +$(i).value||0},rev=g('rev'),op=g('op'),ni=g('ni'),ta=g('ta'),ca=g('ca'),cl=g('cl'),d=g('debt'),eq=g('eq'),it=g('int');
-var r=function(a,b,pc){return b?(pc?(a/b*100).toFixed(1)+'%':(a/b).toFixed(2)+'x'):'-'};
-var R=[['Net profit margin',r(ni,rev,1),'Share of revenue left as profit after all costs.'],['Operating margin',r(op,rev,1),'Profit from core operations before interest and tax.'],['Return on equity',r(ni,eq,1),'Profit earned on shareholders money.'],['Return on assets',r(ni,ta,1),'Profit earned from everything the company owns.'],['Current ratio',r(ca,cl),'Above 1x means current assets cover current liabilities.'],['Debt-to-equity',r(d,eq),'Lower means less reliance on borrowing. Norms vary by industry.'],['Interest coverage',r(op,it),'How many times operating profit covers interest costs.']];
-$('rows').innerHTML=R.map(function(x){return '<tr><td>'+x[0]+'</td><td><b style="color:var(--lime)">'+x[1]+'</b></td><td>'+x[2]+'</td></tr>'}).join('')}
-run();</script></main><aside class="side-panel"><div class="label">Project notes</div><h3>Self-initiated learning work</h3><p>This project is part of my student portfolio. It is intended to demonstrate learning, process and practical application—not professional client work.</p><p><b style="color:var(--ink)">Focus</b><br>Finance · Business · Analytical thinking</p><p><b style="color:var(--ink)">Author</b><br>Ronak Makwana</p></aside></div>
-<footer><span>© 2026 RONAK MAKWANA</span><span><a href="notes.html">Notes</a> · <a href="resume.html">Resume</a> · <a href="roadmap.html">Roadmap</a></span></footer></div><script src="site-fx.js" defer></script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Company Financial Health Explorer | ronak.</title>
+<meta name="description" content="Explore company profitability, liquidity and leverage using financial ratios.">
+<style>
+:root{--bg:#080d18;--panel:#101a29;--panel2:#0b1421;--line:#243247;--ink:#f3f6f8;--muted:#a4b1bf;--lime:#c8f36a;--cyan:#80d9e8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial, sans-serif;line-height:1.6}.wrap{width:min(1120px,92%);margin:auto}
+header{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:16px}.brand{font-size:25px;font-weight:800;color:var(--ink);text-decoration:none;letter-spacing:-1px}.brand b{color:var(--lime)}nav{display:flex;gap:24px;flex-wrap:wrap}nav a,.back,footer a{color:var(--muted);text-decoration:none;font-size:14px}nav a:hover,.back:hover,footer a:hover{color:var(--lime)}.pill{font-size:11px;border:1px solid var(--line);border-radius:30px;padding:7px 12px;color:var(--lime)}
+.hero{padding:65px 0 35px}.eyebrow,.label{font:11px ui-monospace,monospace;letter-spacing:2px;color:var(--lime);text-transform:uppercase}.hero h1{font-size:clamp(36px,6vw,64px);line-height:1.06;letter-spacing:-2px;margin:16px 0}.hero p{max-width:720px;color:var(--muted);font-size:17px}.back{display:inline-block;margin-top:12px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:22px;padding:20px 0 65px}.panel,.side{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:26px}.panel h2{font-size:25px;letter-spacing:-.5px;margin:28px 0 10px}.panel h2:first-of-type{margin-top:8px}.panel p,.panel li{color:#bdc9d2;font-size:15px;line-height:1.75}.panel ul{padding-left:22px}.formgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:20px 0}.field label{display:block;color:var(--muted);font-size:12px;margin-bottom:7px}.field input{width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:9px;color:var(--ink);padding:13px;font-size:15px;outline:none}.field input:focus{border-color:var(--lime)}button{border:0;border-radius:9px;background:var(--lime);color:#14200e;padding:13px 19px;font-weight:800;cursor:pointer}button:hover{filter:brightness(1.07)}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;margin:14px 0;font-size:13px;min-width:520px}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line)}th{color:var(--lime);font-weight:700}td{color:#c1ccd5}.note{border-left:3px solid var(--lime);padding:13px 16px;background:#172131;color:#c5cdd4;font-size:13px;line-height:1.7;margin:20px 0;border-radius:0 9px 9px 0}.side{height:max-content;position:sticky;top:20px}.side h3{font-size:17px;margin:12px 0}.side p{font-size:13px;color:var(--muted);line-height:1.7}.side strong{color:var(--ink)}footer{border-top:1px solid var(--line);padding:22px 0 35px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;color:var(--muted);font-size:11px;letter-spacing:1px}
+@media(max-width:760px){header{height:auto;padding:18px 0;align-items:flex-start;flex-wrap:wrap}nav{order:3;width:100%;gap:18px}.pill{margin-left:auto}.layout{grid-template-columns:1fr}.side{position:static}.formgrid{grid-template-columns:1fr}.panel,.side{padding:20px}.hero{padding-top:48px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<a class="brand" href="index.html">ronak<b>.</b></a>
+<nav><a href="index.html#about">About</a><a href="index.html#work">Work</a><a href="index.html#skills">Skills</a><a href="index.html#contact">Contact</a></nav>
+<span class="pill">Learning portfolio</span>
+</header>
+<section class="hero">
+<div class="eyebrow">01 / FINANCIAL ANALYSIS / RONAK MAKWANA</div>
+<h1>Company Financial<br>Health Explorer.</h1>
+<p>Enter figures from a company's financial statements and explore key ratios with simple, plain-language explanations.</p>
+<a class="back" href="index.html#work">← Back to selected work</a>
+</section>
+<div class="layout">
+<main class="panel">
+<div class="label">Interactive finance project</div>
+<h2>Turn numbers into meaning.</h2>
+<p>Enter figures from an annual report. Keep every value in the same unit, such as rupees or ₹ crore. The starting values are illustrative sample numbers, not data from a real company.</p>
+<div class="formgrid">
+<div class="field"><label for="rev">Revenue</label><input id="rev" type="number" value="50000000" min="0"></div>
+<div class="field"><label for="op">Operating profit</label><input id="op" type="number" value="6000000" min="0"></div>
+<div class="field"><label for="ni">Net profit</label><input id="ni" type="number" value="4000000" min="0"></div>
+<div class="field"><label for="ta">Total assets</label><input id="ta" type="number" value="60000000" min="0"></div>
+<div class="field"><label for="ca">Current assets</label><input id="ca" type="number" value="20000000" min="0"></div>
+<div class="field"><label for="cl">Current liabilities</label><input id="cl" type="number" value="12000000" min="0"></div>
+<div class="field"><label for="debt">Total debt</label><input id="debt" type="number" value="15000000" min="0"></div>
+<div class="field"><label for="eq">Shareholders' equity</label><input id="eq" type="number" value="30000000" min="0"></div>
+<div class="field"><label for="int">Interest expense</label><input id="int" type="number" value="1000000" min="0"></div>
+</div>
+<button id="analyse">Analyse financial health</button>
+<h2>Your financial ratios</h2>
+<p id="status" aria-live="polite">Results are calculated from the sample figures above. Change the inputs and select Analyse to update them.</p>
+<div class="table-wrap"><table><thead><tr><th>Ratio</th><th>Value</th><th>What it tells you</th></tr></thead><tbody id="rows"></tbody></table></div>
+<h2>The three financial statements</h2>
+<ul>
+<li><b>Income statement:</b> revenue, costs and profit over a period.</li>
+<li><b>Balance sheet:</b> what the company owns (assets), owes (liabilities) and the difference (equity) on one date.</li>
+<li><b>Cash flow statement:</b> how cash moved in and out through operations, investing and financing.</li>
+</ul>
+<p>This explorer uses figures from the first two statements. A profitable company can still run short of cash, which is why the cash flow statement is important too.</p>
+<h2>Understanding the sample results</h2>
+<p>The sample company has revenue of ₹5 crore, operating profit ₹60 lakh, net profit ₹40 lakh, total assets ₹6 crore, current assets ₹2 crore, current liabilities ₹1.2 crore, debt ₹1.5 crore, equity ₹3 crore and interest expense ₹10 lakh.</p>
+<ul>
+<li><b>Net profit margin = 8%.</b> Out of every ₹100 of sales, ₹8 remains as profit after all costs.</li>
+<li><b>Operating margin = 12%.</b> Profit from the core business before interest and tax.</li>
+<li><b>Return on equity = 13.3%.</b> Profit earned for each rupee of shareholders' money.</li>
+<li><b>Return on assets = 6.7%.</b> How effectively assets are used to produce profit.</li>
+<li><b>Current ratio = 1.67x.</b> ₹1.67 of short-term assets for every ₹1 of short-term liabilities.</li>
+<li><b>Debt-to-equity = 0.50x.</b> ₹0.50 of debt for every ₹1 of equity.</li>
+<li><b>Interest coverage = 6.0x.</b> Operating profit covers interest costs six times.</li>
+</ul>
+<h2>How to interpret ratios sensibly</h2>
+<ul>
+<li>Compare with the same company's earlier years to understand the direction of change.</li>
+<li>Compare with similar companies in the same industry. A supermarket and a software firm can have very different normal margins.</li>
+<li>Read ratios together. A high return on equity with very high debt tells a different story from the same return with low debt.</li>
+</ul>
+<h2>Where do the numbers come from?</h2>
+<p>Listed companies publish annual reports and filings on their own websites and through stock exchange disclosures. Use the same unit for every figure you enter.</p>
+<h2>Common mistakes</h2>
+<ul><li>Mixing units, such as revenue in crore and profit in lakh.</li><li>Judging a company from only one year.</li><li>Using a ratio without historical or peer comparison.</li><li>Treating ratios as a direct buy or sell signal.</li></ul>
+<h2>Frequently asked questions</h2>
+<p><b>What is a good current ratio?</b><br>There is no universal answer. Above 1x means current assets exceed current liabilities, but the right level depends on the industry and how quickly stock turns into cash.</p>
+<p><b>Why can net profit be different from cash?</b><br>Profit follows accounting rules, while cash follows actual payments and receipts. Timing differences can make them diverge.</p>
+<div class="note"><b>Key takeaways</b><br>• Ratios turn long statements into a few comparable numbers.<br>• Always compare performance over time and against peers.<br>• No single ratio gives the complete picture.</div>
+<h2>Project process</h2>
+<p><b>Problem:</b> Financial statements are long. Ratios help summarise profitability, short-term strength and debt.</p>
+<p><b>Approach:</b> The explorer groups indicators into profitability (net margin, operating margin, return on equity and return on assets), liquidity (current ratio) and leverage (debt-to-equity and interest coverage).</p>
+<p><b>Limitations:</b> This is a one-year view. Ratios depend on accounting choices and industry context, so the results should be compared with other information.</p>
+<h2>What I learned</h2>
+<p><i>Building this project helped me understand how to evaluate a company's financial health using key financial indicators. I learned about revenue, expenses, profitability, assets, liabilities and financial ratios. I also improved my ability to interpret financial data and understand how financial performance helps assess a company's stability and growth potential.</i></p>
+<div class="note">Educational tool only. Sample figures are illustrative. This is not a recommendation to buy or sell any security.</div>
+</main>
+<aside class="side">
+<div class="label">Project notes</div>
+<h3>Self-initiated learning work</h3>
+<p>This project is part of my student portfolio. It demonstrates learning, process and practical application—not professional client work.</p>
+<p><strong>Focus</strong><br>Finance · Business · Analytical thinking</p>
+<p><strong>What it explores</strong><br>Profitability · Liquidity · Leverage</p>
+<p><strong>Author</strong><br>Ronak Makwana</p>
+</aside>
+</div>
+<footer><span>© 2026 RONAK MAKWANA</span><span><a href="index.html#work">Projects</a> · <a href="index.html#contact">Contact</a></span></footer>
+</div>
+<script>
+function calculate(){
+ const get=id=>Math.max(0,Number(document.getElementById(id).value)||0);
+ const rev=get('rev'),op=get('op'),ni=get('ni'),ta=get('ta'),ca=get('ca'),cl=get('cl'),debt=get('debt'),eq=get('eq'),interest=get('int');
+ const ratio=(a,b,percent=false)=>b===0?'—':percent?(a/b*100).toFixed(1)+'%':(a/b).toFixed(2)+'x';
+ const data=[
+ ['Net profit margin',ratio(ni,rev,true),'Share of revenue left as profit after all costs.'],
+ ['Operating margin',ratio(op,rev,true),'Profit from core operations before interest and tax.'],
+ ['Return on equity',ratio(ni,eq,true),'Profit earned on shareholders’ money.'],
+ ['Return on assets',ratio(ni,ta,true),'Profit earned from the company’s assets.'],
+ ['Current ratio',ratio(ca,cl),'Whether current assets cover current liabilities.'],
+ ['Debt-to-equity',ratio(debt,eq),'How much debt is used compared with shareholders’ equity.'],
+ ['Interest coverage',ratio(op,interest),'How many times operating profit covers interest costs.']
+ ];
+ document.getElementById('rows').innerHTML=data.map(row=>'<tr><td>'+row[0]+'</td><td><strong style="color:var(--lime)">'+row[1]+'</strong></td><td>'+row[2]+'</td></tr>').join('');
+ document.getElementById('status').textContent='Updated results based on the figures you entered.';
+}
+document.getElementById('analyse').addEventListener('click',calculate);
+calculate();
+</script>
+</body>
+</html>
