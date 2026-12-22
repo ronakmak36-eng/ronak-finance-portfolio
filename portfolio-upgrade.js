@@ -1,165 +1,91 @@
-/* RONAK MAK WANA — CINEMATIC EDITION */
+
+/* RONAK — CINEMATIC MOTION ENGINE */
 
 document.addEventListener("DOMContentLoaded", () => {
-
   const reducedMotion = window.matchMedia(
     "(prefers-reduced-motion: reduce)"
   ).matches;
 
-  // HERO
+  // HERO ENTRANCE
   const heroTitle = document.querySelector("main h1");
 
   if (heroTitle && !reducedMotion) {
     heroTitle.classList.add("fx-hero-title");
 
-    const heroSection =
-      heroTitle.closest("section") || heroTitle.parentElement;
+    const hero = heroTitle.closest(".hero") ||
+      heroTitle.closest(".page-hero") ||
+      heroTitle.parentElement;
 
-    if (heroSection) {
-      heroSection.querySelectorAll("p, a, img").forEach(element => {
-        element.classList.add("fx-hero-content");
+    if (hero) {
+      const elements = hero.querySelectorAll(
+        "p, a, img, .hero-visual, .hero-side"
+      );
+
+      elements.forEach((element, index) => {
+        if (element !== heroTitle) {
+          element.classList.add("fx-hero-content");
+          element.style.animationDelay =
+            `${180 + index * 130}ms`;
+        }
       });
     }
   }
 
-  // SCROLL STORYTELLING
-  const storySections = document.querySelectorAll(
-    "main section"
+  // STAGGER EXISTING REVEAL ELEMENTS
+  const reveals = document.querySelectorAll(
+    "main .reveal"
   );
 
-  const revealObserver = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("fx-in");
-        revealObserver.unobserve(entry.target);
-      }
-    });
-  }, {
-    threshold: 0.12
+  reveals.forEach((element, index) => {
+    element.style.setProperty(
+      "--i",
+      index % 5
+    );
   });
 
-  storySections.forEach(section => {
-    section.classList.add("fx-story");
-    revealObserver.observe(section);
+  // PROJECT IDENTIFICATION
+  document.querySelectorAll(
+    ".project, .project-card, .work-card"
+  ).forEach(card => {
+    card.classList.add("cinematic-card");
   });
 
-  // PROJECT ANIMATIONS
-  const projects = document.querySelectorAll(
-    ".project, .project-card, .work-card, main article"
-  );
-
-  const projectObserver = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        const index = [...projects].indexOf(entry.target);
-
-        entry.target.style.transitionDelay =
-          `${(index % 4) * 110}ms`;
-
-        entry.target.classList.add("fx-in");
-        projectObserver.unobserve(entry.target);
-      }
-    });
-  }, {
-    threshold: 0.15
-  });
-
-  projects.forEach(project => {
-    project.classList.add("fx-project");
-    projectObserver.observe(project);
-
-    const image = project.querySelector("img");
-
-    if (image && image.parentElement) {
-      image.parentElement.classList.add("fx-image");
-    }
-  });
-
-  // IMAGE REVEALS
-  const images = document.querySelectorAll(
-    "main section img"
-  );
-
-  const imageObserver = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("fx-in");
-        imageObserver.unobserve(entry.target);
-      }
-    });
-  }, {
-    threshold: 0.2
-  });
-
-  images.forEach(image => {
-    if (!reducedMotion) {
-      image.classList.add("fx-image-reveal");
-      imageObserver.observe(image);
-    }
-  });
-
-  // NAVIGATION
-  const navLinks = [
+  // ACTIVE NAVIGATION
+  const links = [
     ...document.querySelectorAll(
-      "header a[href^='#'], nav a[href^='#']"
+      'header a[href^="#"], nav a[href^="#"]'
     )
   ];
 
-  const navSections = navLinks
+  const sections = links
     .map(link => {
       const id = link.getAttribute("href");
       return document.querySelector(id);
     })
     .filter(Boolean);
 
-  navLinks.forEach(link => link.classList.add("fx-nav"));
+  if ("IntersectionObserver" in window) {
+    const navObserver = new IntersectionObserver(
+      entries => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
 
-  const navObserver = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        navLinks.forEach(link => {
-          const active =
-            link.getAttribute("href") === `#${entry.target.id}`;
+          links.forEach(link => {
+            const active =
+              link.getAttribute("href") ===
+              `#${entry.target.id}`;
 
-          link.classList.toggle("fx-active", active);
+            link.classList.toggle("on", active);
+          });
         });
+      },
+      {
+        rootMargin: "-25% 0px -65% 0px"
       }
+    );
+
+    sections.forEach(section => {
+      navObserver.observe(section);
     });
-  }, {
-    rootMargin: "-30% 0px -60% 0px"
-  });
-
-  navSections.forEach(section => navObserver.observe(section));
-
-  // SCROLL PROGRESS
-  const progress = document.createElement("div");
-  progress.id = "fx-progress";
-  progress.setAttribute("aria-hidden", "true");
-  document.body.appendChild(progress);
-
-  let ticking = false;
-
-  function updateProgress() {
-    const height =
-      document.documentElement.scrollHeight - window.innerHeight;
-
-    const value = height > 0
-      ? (window.scrollY / height) * 100
-      : 0;
-
-    progress.style.width = `${value}%`;
-    ticking = false;
   }
-
-  window.addEventListener("scroll", () => {
-    if (!ticking) {
-      window.requestAnimationFrame(updateProgress);
-      ticking = true;
-    }
-  }, {
-    passive: true
-  });
-
-  updateProgress();
-
 });
