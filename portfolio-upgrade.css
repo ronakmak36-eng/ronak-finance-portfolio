@@ -1,17 +1,18 @@
 
-/* RONAK MAK WANA — CINEMATIC EDITION */
-/* Motion only. Existing website theme is preserved. */
+/* RONAK — CINEMATIC MOTION SYSTEM */
+/* Preserves the original website theme */
 
 :root {
   --motion-ease: cubic-bezier(.22, 1, .36, 1);
 }
 
-/* Hero entrance */
-@keyframes hero-arrive {
+/* HERO */
+
+@keyframes cinematic-arrive {
   from {
     opacity: 0;
-    transform: translateY(32px);
-    filter: blur(5px);
+    transform: translateY(30px);
+    filter: blur(4px);
   }
   to {
     opacity: 1;
@@ -21,150 +22,96 @@
 }
 
 .fx-hero-title {
-  animation: hero-arrive 1s var(--motion-ease) both;
+  animation: cinematic-arrive 1.1s var(--motion-ease) both;
 }
 
 .fx-hero-content {
-  animation: hero-arrive .9s .2s var(--motion-ease) both;
+  animation: cinematic-arrive .9s var(--motion-ease) both;
 }
 
-/* Editorial scroll reveals */
-.fx-story {
-  opacity: 0;
-  transform: translateY(35px);
+/* STAGGERED EXISTING REVEALS */
+
+.reveal {
   transition:
-    opacity .9s var(--motion-ease),
-    transform .9s var(--motion-ease);
+    opacity .85s ease,
+    transform .85s var(--motion-ease);
+  transition-delay: calc(var(--i, 0) * 90ms);
 }
 
-.fx-story.fx-in {
-  opacity: 1;
-  transform: translateY(0);
-}
+/* PROJECT CARDS */
 
-/* Project card reveals */
-.fx-project {
-  opacity: 0;
-  transform: translateY(28px);
+.project,
+.project-card,
+.work-card {
   transition:
-    opacity .8s var(--motion-ease),
-    transform .8s var(--motion-ease);
+    transform .5s var(--motion-ease),
+    border-color .4s ease,
+    box-shadow .5s ease;
 }
 
-.fx-project.fx-in {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-/* Image reveal */
-.fx-image {
-  overflow: hidden;
-  border-radius: inherit;
-}
-
-.fx-image img {
-  transition: transform 1s var(--motion-ease);
+.project img,
+.project-card img,
+.work-card img {
+  transition: transform .9s var(--motion-ease);
 }
 
 @media (hover:hover) and (pointer:fine) {
-  .fx-project:hover .fx-image img {
-    transform: scale(1.045);
+  .project:hover,
+  .project-card:hover,
+  .work-card:hover {
+    transform: translateY(-7px);
   }
 
-  .fx-project:hover {
-    transform: translateY(-5px);
+  .project:hover img,
+  .project-card:hover img,
+  .work-card:hover img {
+    transform: scale(1.035);
   }
-}
 
-/* Editorial image reveal */
-.fx-image-reveal {
-  clip-path: inset(0 0 100% 0);
-  transition: clip-path 1.1s var(--motion-ease);
-}
-
-.fx-image-reveal.fx-in {
-  clip-path: inset(0 0 0 0);
-}
-
-/* Animated navigation underline */
-.fx-nav {
-  position: relative;
-}
-
-.fx-nav::after {
-  content: "";
-  position: absolute;
-  height: 1px;
-  bottom: -5px;
-  left: 0;
-  width: 100%;
-  background: currentColor;
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform .35s var(--motion-ease);
-}
-
-.fx-nav.fx-active::after {
-  transform: scaleX(1);
-}
-
-/* Page progress */
-#fx-progress {
-  position: fixed;
-  top: 0;
-  left: 0;
-  height: 2px;
-  width: 0;
-  z-index: 99999;
-  background: currentColor;
-  opacity: .7;
-  pointer-events: none;
-}
-
-/* Interactive buttons */
-button,
-a[role="button"],
-.button {
-  transition:
-    transform .3s var(--motion-ease),
-    opacity .3s ease;
-}
-
-@media (hover:hover) and (pointer:fine) {
   button:hover,
-  a[role="button"]:hover,
-  .button:hover {
+  .button:hover,
+  a[role="button"]:hover {
     transform: translateY(-2px);
   }
 }
 
-/* Mobile performance */
-@media (max-width: 700px) {
-  .fx-story,
-  .fx-project {
-    transition-duration: .65s;
+/* NAVIGATION */
+
+nav a {
+  transition: color .3s ease;
+}
+
+/* MOBILE */
+
+@media (max-width: 760px) {
+  .fx-hero-title {
+    animation-duration: .8s;
   }
 
-  .fx-image-reveal {
-    clip-path: none;
+  .fx-hero-content {
+    animation-duration: .75s;
+  }
+
+  .reveal {
+    transition-duration: .65s;
+    transition-delay: 0ms;
   }
 }
 
-/* Accessibility */
+/* ACCESSIBILITY */
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
-    animation-duration: .01ms !important;
-    transition-duration: .01ms !important;
+    animation: none !important;
+    transition: none !important;
     scroll-behavior: auto !important;
+    filter: none !important;
   }
 
-  .fx-story,
-  .fx-project,
-  .fx-image-reveal {
+  .reveal {
     opacity: 1;
     transform: none;
-    clip-path: none;
   }
 }
