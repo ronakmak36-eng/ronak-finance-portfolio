@@ -1,123 +1,81 @@
-/* Ronak Makwana — Dark Cinematic Upgrade
-   Add this AFTER your existing stylesheet. */
-@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+/* Ronak Makwana — Animation Upgrade Only */
 
-:root {
-  --fx-bg: #07090d;
-  --fx-panel: rgba(255,255,255,.045);
-  --fx-line: rgba(255,255,255,.105);
-  --fx-text: #f4f6fa;
-  --fx-muted: #9aa3b2;
-  --fx-accent: #a6ffcb;
-  --fx-accent-2: #8bb8ff;
-  --fx-radius: 22px;
-  --fx-ease: cubic-bezier(.2,.75,.2,1);
-}
-html { scroll-behavior: smooth; scroll-padding-top: 100px; background: var(--fx-bg); }
-body {
-  background:
-    radial-gradient(ellipse at 78% 8%, rgba(62,111,160,.16), transparent 34rem),
-    radial-gradient(ellipse at 12% 34%, rgba(39,132,103,.11), transparent 38rem),
-    var(--fx-bg) !important;
-  color: var(--fx-text);
-  font-family: "Manrope", system-ui, sans-serif;
-  overflow-x: hidden;
-}
-body::before {
-  content:""; position:fixed; inset:0; z-index:-1; pointer-events:none; opacity:.15;
-  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.18'/%3E%3C/svg%3E");
-}
-a { color: inherit; }
-::selection { background: rgba(166,255,203,.28); color: white; }
-
-/* Top progress + ambient pointer light */
-#fx-progress { position:fixed; inset:0 auto auto 0; height:3px; width:0; z-index:99999;
-  background:linear-gradient(90deg,var(--fx-accent),var(--fx-accent-2)); box-shadow:0 0 18px rgba(166,255,203,.55); }
-#fx-ambient { position:fixed; width:440px; height:440px; border-radius:50%; pointer-events:none; z-index:0;
-  background:radial-gradient(circle,rgba(110,185,160,.10),rgba(95,145,210,.045) 38%,transparent 70%);
-  transform:translate(-50%,-50%); opacity:0; transition:opacity .35s ease; }
-@media (hover:hover) and (pointer:fine) { #fx-ambient { opacity:1; } }
-
-/* Navigation: dark glass, clear active state */
-header, nav, .navbar, .site-header {
-  -webkit-backdrop-filter: blur(22px); backdrop-filter:blur(22px);
-}
-header, .navbar, .site-header {
-  border-bottom:1px solid rgba(255,255,255,.08) !important;
-  background:rgba(7,9,13,.72) !important;
-}
-nav a, header a, .navbar a {
-  transition:color .25s ease, opacity .25s ease, transform .25s ease;
-}
-nav a:hover, header a:hover, .navbar a:hover { color:var(--fx-accent) !important; transform:translateY(-2px); }
-.fx-nav-active { color:var(--fx-accent) !important; }
-
-/* Cinematic type hierarchy */
-h1,h2,h3 { font-family:"Space Grotesk","Manrope",sans-serif; letter-spacing:-.045em; }
-h1 { line-height:.98; }
-h2 { line-height:1.04; }
-p { color:var(--fx-muted); line-height:1.8; }
-
-/* Cards / panels */
-article, .project-card, .work-card, .card, [class*="project"] {
-  transition:transform .45s var(--fx-ease), border-color .35s ease, background .35s ease, box-shadow .45s ease;
-}
-.fx-card {
-  position:relative; overflow:hidden; isolation:isolate;
-  border:1px solid var(--fx-line) !important;
-  background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.018)) !important;
-  border-radius:var(--fx-radius) !important;
-  box-shadow:0 18px 60px rgba(0,0,0,.18);
-  transform-style:preserve-3d;
-}
-.fx-card::before {
-  content:""; position:absolute; inset:0; z-index:-1; opacity:0;
-  background:radial-gradient(500px circle at var(--mx,50%) var(--my,50%),rgba(166,255,203,.13),transparent 42%);
-  transition:opacity .35s ease;
-}
-.fx-card:hover { border-color:rgba(166,255,203,.36) !important; box-shadow:0 28px 80px rgba(0,0,0,.34),0 0 35px rgba(91,180,145,.08); }
-.fx-card:hover::before { opacity:1; }
-
-/* Buttons and links */
-button, .button, a[role="button"] {
-  transition:transform .25s var(--fx-ease),border-color .25s ease,background .25s ease,box-shadow .25s ease;
-}
-button:hover, .button:hover, a[role="button"]:hover {
-  transform:translateY(-3px);
-  box-shadow:0 12px 30px rgba(0,0,0,.22);
+/* Smooth entrance */
+@keyframes fx-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-/* Section separators and reveal states */
-.fx-section { position:relative; }
-.fx-section::before {
-  content:""; position:absolute; top:0; left:0; width:min(100%,100px); height:1px;
-  background:linear-gradient(90deg,var(--fx-accent),transparent); opacity:.55;
+@keyframes fx-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
-.fx-reveal { opacity:0; transform:translateY(34px); }
-.fx-reveal.fx-visible { opacity:1; transform:translateY(0); transition:opacity .8s var(--fx-ease),transform .8s var(--fx-ease); }
 
-/* Skills area injected by upgrade.js */
-#skills.fx-skills { padding:clamp(4rem,9vw,8rem) 0; }
-.fx-skills-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin-top:2rem; }
-.fx-skill {
-  border:1px solid var(--fx-line); border-radius:18px; padding:22px;
-  background:linear-gradient(145deg,rgba(255,255,255,.065),rgba(255,255,255,.018));
-  min-height:150px; transition:transform .35s var(--fx-ease),border-color .3s ease;
+@keyframes fx-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
 }
-.fx-skill:hover { transform:translateY(-6px); border-color:rgba(166,255,203,.4); }
-.fx-skill small { display:block; color:var(--fx-accent); font:11px "DM Mono",monospace; letter-spacing:.12em; text-transform:uppercase; margin-bottom:16px; }
-.fx-skill h3 { font-size:clamp(1.05rem,2vw,1.35rem); margin:0 0 8px; }
-.fx-skill p { font-size:.9rem; margin:0; }
 
-/* Reduced motion is respected for accessibility */
-@media (max-width:800px) {
-  .fx-skills-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
-  #fx-ambient { display:none; }
+/* Hero entrance */
+.fx-hero-enter {
+  animation: fx-fade-up .85s ease both;
 }
-@media (max-width:520px) {
-  .fx-skills-grid { grid-template-columns:1fr; }
+
+.fx-hero-delay-1 { animation-delay: .15s; }
+.fx-hero-delay-2 { animation-delay: .3s; }
+.fx-hero-delay-3 { animation-delay: .45s; }
+
+/* Scroll reveal */
+.fx-animate {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity .75s ease, transform .75s ease;
 }
-@media (prefers-reduced-motion:reduce) {
-  *,*::before,*::after { scroll-behavior:auto !important; animation-duration:.01ms !important; transition-duration:.01ms !important; }
-  .fx-reveal { opacity:1; transform:none; }
+
+.fx-animate.fx-show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Project cards */
+.fx-project {
+  transition: transform .35s ease, box-shadow .35s ease;
+}
+
+.fx-project:hover {
+  transform: translateY(-7px);
+}
+
+/* Buttons */
+button, a[role="button"], .button {
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+button:hover, a[role="button"]:hover, .button:hover {
+  transform: translateY(-2px);
+}
+
+/* Profile image */
+.fx-profile {
+  animation: fx-float 5s ease-in-out infinite;
+}
+
+/* Accessible motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+
+  .fx-animate {
+    opacity: 1;
+    transform: none;
+  }
 }
