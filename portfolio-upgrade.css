@@ -115,3 +115,24 @@ nav a {
     transform: none;
   }
 }
+
+/* PREMIUM TYPOGRAPHY */
+
+body {
+  font-family: "DM Sans", sans-serif;
+}
+
+h1, h2, h3,
+.brand {
+  font-family: "Space Grotesk", sans-serif;
+}
+
+.eyebrow,
+.pill,
+.tag,
+.item .when,
+.card .n,
+nav a {
+  font-family: "DM Mono", monospace;
+}
+
