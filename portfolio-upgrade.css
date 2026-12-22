@@ -153,5 +153,8 @@ nav a {
 #projects .project-title * {
   font-family: "Space Grotesk", sans-serif !important;
 }
-
+#projects h3 {
+  font-family: "Space Grotesk", sans-serif !important;
+  color: red !important;
+}
 
