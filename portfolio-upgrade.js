@@ -1,108 +1,137 @@
-
-/* RONAK MAK WANA — EDITORIAL MOTION */
+/* RONAK MAK WANA — CINEMATIC EDITION */
 
 document.addEventListener("DOMContentLoaded", () => {
-  const reduceMotion = window.matchMedia(
+
+  const reducedMotion = window.matchMedia(
     "(prefers-reduced-motion: reduce)"
   ).matches;
 
-  // 1. Hero introduction
-  const hero = document.querySelector("main h1");
+  // HERO
+  const heroTitle = document.querySelector("main h1");
 
-  if (hero && !reduceMotion) {
-    hero.classList.add("fx-intro");
+  if (heroTitle && !reducedMotion) {
+    heroTitle.classList.add("fx-hero-title");
 
-    const heroSection = hero.closest("section") || hero.parentElement;
+    const heroSection =
+      heroTitle.closest("section") || heroTitle.parentElement;
 
     if (heroSection) {
-      const items = heroSection.querySelectorAll("p, a, img");
-
-      items.forEach((item, index) => {
-        if (index < 3) {
-          item.classList.add("fx-intro", `fx-delay-${index + 1}`);
-        }
+      heroSection.querySelectorAll("p, a, img").forEach(element => {
+        element.classList.add("fx-hero-content");
       });
     }
   }
 
-  // 2. Profile photo
-  const photo = document.querySelector(
-    ".hero img, .profile img, img[alt*='Ronak']"
+  // SCROLL STORYTELLING
+  const storySections = document.querySelectorAll(
+    "main section"
   );
 
-  if (photo && !reduceMotion) {
-    photo.classList.add("fx-photo");
-  }
-
-  // 3. Project cards
-  const projects = document.querySelectorAll(
-    ".project, .project-card, .work-card"
-  );
-
-  if (!reduceMotion && "IntersectionObserver" in window) {
-    const projectObserver = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          const index = [...projects].indexOf(entry.target);
-
-          entry.target.style.transitionDelay =
-            `${(index % 4) * 90}ms`;
-
-          entry.target.classList.add("fx-entered");
-          projectObserver.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12 });
-
-    projects.forEach(project => {
-      project.classList.add("fx-project-motion");
-      projectObserver.observe(project);
-
-      const image = project.querySelector("img");
-
-      if (image) {
-        image.parentElement.classList.add("fx-project-image");
+  const revealObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("fx-in");
+        revealObserver.unobserve(entry.target);
       }
     });
-  }
+  }, {
+    threshold: 0.12
+  });
 
-  // 4. Navigation active state
-  const navLinks = [...document.querySelectorAll(
-    "header a[href^='#'], nav a[href^='#']"
-  )];
+  storySections.forEach(section => {
+    section.classList.add("fx-story");
+    revealObserver.observe(section);
+  });
 
-  const sections = navLinks
-    .map(link => document.querySelector(link.getAttribute("href")))
+  // PROJECT ANIMATIONS
+  const projects = document.querySelectorAll(
+    ".project, .project-card, .work-card, main article"
+  );
+
+  const projectObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const index = [...projects].indexOf(entry.target);
+
+        entry.target.style.transitionDelay =
+          `${(index % 4) * 110}ms`;
+
+        entry.target.classList.add("fx-in");
+        projectObserver.unobserve(entry.target);
+      }
+    });
+  }, {
+    threshold: 0.15
+  });
+
+  projects.forEach(project => {
+    project.classList.add("fx-project");
+    projectObserver.observe(project);
+
+    const image = project.querySelector("img");
+
+    if (image && image.parentElement) {
+      image.parentElement.classList.add("fx-image");
+    }
+  });
+
+  // IMAGE REVEALS
+  const images = document.querySelectorAll(
+    "main section img"
+  );
+
+  const imageObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("fx-in");
+        imageObserver.unobserve(entry.target);
+      }
+    });
+  }, {
+    threshold: 0.2
+  });
+
+  images.forEach(image => {
+    if (!reducedMotion) {
+      image.classList.add("fx-image-reveal");
+      imageObserver.observe(image);
+    }
+  });
+
+  // NAVIGATION
+  const navLinks = [
+    ...document.querySelectorAll(
+      "header a[href^='#'], nav a[href^='#']"
+    )
+  ];
+
+  const navSections = navLinks
+    .map(link => {
+      const id = link.getAttribute("href");
+      return document.querySelector(id);
+    })
     .filter(Boolean);
 
-  navLinks.forEach(link => link.classList.add("fx-nav-link"));
+  navLinks.forEach(link => link.classList.add("fx-nav"));
 
-  if ("IntersectionObserver" in window) {
-    const navObserver = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          navLinks.forEach(link => {
-            const active =
-              link.getAttribute("href") === `#${entry.target.id}`;
+  const navObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navLinks.forEach(link => {
+          const active =
+            link.getAttribute("href") === `#${entry.target.id}`;
 
-            link.classList.toggle("fx-current", active);
-
-            if (active) {
-              link.setAttribute("aria-current", "location");
-            } else {
-              link.removeAttribute("aria-current");
-            }
-          });
-        }
-      });
-    }, {
-      rootMargin: "-25% 0px -65% 0px"
+          link.classList.toggle("fx-active", active);
+        });
+      }
     });
+  }, {
+    rootMargin: "-30% 0px -60% 0px"
+  });
 
-    sections.forEach(section => navObserver.observe(section));
-  }
+  navSections.forEach(section => navObserver.observe(section));
 
-  // 5. Reading progress
+  // SCROLL PROGRESS
   const progress = document.createElement("div");
   progress.id = "fx-progress";
   progress.setAttribute("aria-hidden", "true");
@@ -111,14 +140,14 @@ document.addEventListener("DOMContentLoaded", () => {
   let ticking = false;
 
   function updateProgress() {
-    const total =
+    const height =
       document.documentElement.scrollHeight - window.innerHeight;
 
-    const amount = total > 0
-      ? (window.scrollY / total) * 100
+    const value = height > 0
+      ? (window.scrollY / height) * 100
       : 0;
 
-    progress.style.width = `${amount}%`;
+    progress.style.width = `${value}%`;
     ticking = false;
   }
 
@@ -127,7 +156,10 @@ document.addEventListener("DOMContentLoaded", () => {
       window.requestAnimationFrame(updateProgress);
       ticking = true;
     }
-  }, { passive: true });
+  }, {
+    passive: true
+  });
 
   updateProgress();
+
 });
