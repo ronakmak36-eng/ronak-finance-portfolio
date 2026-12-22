@@ -136,3 +136,22 @@ nav a {
   font-family: "DM Mono", monospace;
 }
 
+/* FIX WORK SECTION TYPOGRAPHY */
+
+#projects {
+  font-family: "DM Sans", sans-serif !important;
+}
+
+#projects h2,
+#projects h3,
+#projects .project-title {
+  font-family: "Space Grotesk", sans-serif !important;
+}
+
+#projects p,
+#projects a,
+#projects span {
+  font-family: "DM Sans", sans-serif !important;
+}
+
+
