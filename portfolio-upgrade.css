@@ -1,10 +1,12 @@
-/* Ronak Makwana — Animation Upgrade Only */
 
-/* Smooth entrance */
-@keyframes fx-fade-up {
+/* RONAK MAK WANA — EDITORIAL MOTION
+   Animation only. Preserve the original site theme. */
+
+/* Natural hero entrance */
+@keyframes editorial-enter {
   from {
     opacity: 0;
-    transform: translateY(28px);
+    transform: translateY(16px);
   }
   to {
     opacity: 1;
@@ -12,151 +14,124 @@
   }
 }
 
-@keyframes fx-fade-in {
-  from { opacity: 0; }
-  to { opacity: 1; }
+.fx-intro {
+  animation: editorial-enter .8s cubic-bezier(.2,.7,.2,1) both;
 }
 
-@keyframes fx-float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-8px); }
+.fx-delay-1 { animation-delay: .12s; }
+.fx-delay-2 { animation-delay: .24s; }
+.fx-delay-3 { animation-delay: .36s; }
+
+/* Existing scroll reveal system */
+.reveal {
+  transition:
+    opacity .75s cubic-bezier(.2,.7,.2,1),
+    transform .75s cubic-bezier(.2,.7,.2,1);
 }
 
-/* Hero entrance */
-.fx-hero-enter {
-  animation: fx-fade-up .85s ease both;
-}
-
-.fx-hero-delay-1 { animation-delay: .15s; }
-.fx-hero-delay-2 { animation-delay: .3s; }
-.fx-hero-delay-3 { animation-delay: .45s; }
-
-/* Scroll reveal */
-.fx-animate {
-  opacity: 0;
-  transform: translateY(28px);
-  transition: opacity .75s ease, transform .75s ease;
-}
-
-.fx-animate.fx-show {
+.reveal.in {
   opacity: 1;
   transform: translateY(0);
 }
 
-/* Project cards */
-.fx-project {
-  transition: transform .35s ease, box-shadow .35s ease;
+/* Project cards: subtle, natural entrance */
+.fx-project-motion {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity .65s ease,
+    transform .65s cubic-bezier(.2,.7,.2,1);
 }
 
-.fx-project:hover {
-  transform: translateY(-7px);
+.fx-project-motion.fx-entered {
+  opacity: 1;
+  transform: translateY(0);
 }
 
-/* Buttons */
-button, a[role="button"], .button {
-  transition: transform .25s ease, box-shadow .25s ease;
+/* Gentle image zoom on hover */
+.fx-project-image {
+  overflow: hidden;
 }
 
-button:hover, a[role="button"]:hover, .button:hover {
-  transform: translateY(-2px);
+.fx-project-image img {
+  transition: transform .65s cubic-bezier(.2,.7,.2,1);
 }
 
-/* Profile image */
-.fx-profile {
-  animation: fx-float 5s ease-in-out infinite;
-}
-
-/* Accessible motion */
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation: none !important;
-    transition: none !important;
-    scroll-behavior: auto !important;
-  }
-
-  .fx-animate {
-    opacity: 1;
-    transform: none;
+@media (hover:hover) and (pointer:fine) {
+  .fx-project-motion:hover .fx-project-image img {
+    transform: scale(1.035);
   }
 }
 
-/* PHASE 2 — PREMIUM ANIMATIONS */
+/* Refined interactive buttons */
+button,
+a[role="button"],
+.button {
+  transition:
+    transform .22s ease,
+    opacity .22s ease;
+}
 
-/* 1. Scroll progress bar */
+@media (hover:hover) and (pointer:fine) {
+  button:hover,
+  a[role="button"]:hover,
+  .button:hover {
+    transform: translateY(-2px);
+  }
+}
+
+/* Profile image reveal */
+.fx-photo {
+  animation: editorial-enter .95s .2s both;
+}
+
+/* Active navigation underline */
+.fx-nav-link {
+  position: relative;
+}
+
+.fx-nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -5px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .3s ease;
+}
+
+.fx-nav-link.fx-current::after {
+  transform: scaleX(1);
+}
+
+/* Quiet reading progress */
 #fx-progress {
   position: fixed;
   top: 0;
   left: 0;
-  height: 3px;
-  width: 0%;
+  height: 2px;
+  width: 0;
   z-index: 99999;
-  background: var(--accent, currentColor);
-  transition: width .08s linear;
+  background: currentColor;
+  opacity: .65;
   pointer-events: none;
 }
 
-/* 2. Cursor spotlight */
-#fx-ambient {
-  position: fixed;
-  width: 320px;
-  height: 320px;
-  border-radius: 50%;
-  pointer-events: none;
-  z-index: 0;
-  opacity: 0;
-  background: radial-gradient(
-    circle,
-    rgba(120,160,255,.10),
-    transparent 70%
-  );
-  transform: translate(-50%, -50%);
-  transition: opacity .3s ease;
-}
-
-@media (hover:hover) and (pointer:fine) {
-  #fx-ambient { opacity: 1; }
-}
-
-/* 3. Staggered project entrance */
-.fx-project {
-  opacity: 0;
-  transform: translateY(25px);
-  transition:
-    opacity .65s ease,
-    transform .65s ease,
-    box-shadow .3s ease;
-}
-
-.fx-project.fx-project-visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.fx-project:hover {
-  transform: translateY(-7px);
-}
-
-/* 4. Animated headings */
-.fx-heading {
-  opacity: 0;
-  transform: translateY(18px);
-  transition: opacity .7s ease, transform .7s ease;
-}
-
-.fx-heading.fx-heading-visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-/* Reduced motion */
+/* Accessibility */
 @media (prefers-reduced-motion: reduce) {
-  #fx-ambient { display: none; }
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
 
-  .fx-project,
-  .fx-heading {
+  .fx-project-motion {
     opacity: 1;
     transform: none;
-    transition: none;
   }
 }
-
