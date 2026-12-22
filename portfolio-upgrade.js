@@ -1,169 +1,133 @@
-/* Ronak Makwana — Animation Upgrade */
+
+/* RONAK MAK WANA — EDITORIAL MOTION */
 
 document.addEventListener("DOMContentLoaded", () => {
-  // Hero entrance
-  const hero = document.querySelector("main h1");
-
-  if (hero) {
-    hero.classList.add("fx-hero-enter");
-  }
-
-  // Animate sections when they enter the screen
-  const sections = document.querySelectorAll(
-    "main section, main article"
-  );
-
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("fx-show");
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.12 });
-
-  sections.forEach((section) => {
-    section.classList.add("fx-animate");
-    observer.observe(section);
-  });
-
-  // Project card hover effects
-  const projects = document.querySelectorAll(
-    ".project, .project-card, .work-card"
-  );
-
-  projects.forEach((project) => {
-    project.classList.add("fx-project");
-  });
-
-  // Profile image floating effect
-  const profile = document.querySelector(
-    ".hero img, .profile img, img[alt*='Ronak']"
-  );
-
-  if (profile) {
-    profile.classList.add("fx-profile");
-  }
-});
-
-/* Ronak Makwana — Phase 1 + Phase 2 */
-
-document.addEventListener("DOMContentLoaded", () => {
-  const reducedMotion = window.matchMedia(
+  const reduceMotion = window.matchMedia(
     "(prefers-reduced-motion: reduce)"
   ).matches;
 
-  // Hero entrance
+  // 1. Hero introduction
   const hero = document.querySelector("main h1");
 
-  if (hero && !reducedMotion) {
-    hero.classList.add("fx-hero-enter");
+  if (hero && !reduceMotion) {
+    hero.classList.add("fx-intro");
+
+    const heroSection = hero.closest("section") || hero.parentElement;
+
+    if (heroSection) {
+      const items = heroSection.querySelectorAll("p, a, img");
+
+      items.forEach((item, index) => {
+        if (index < 3) {
+          item.classList.add("fx-intro", `fx-delay-${index + 1}`);
+        }
+      });
+    }
   }
 
-  // Scroll reveal
-  const sections = document.querySelectorAll(
-    "main section, main article"
+  // 2. Profile photo
+  const photo = document.querySelector(
+    ".hero img, .profile img, img[alt*='Ronak']"
   );
 
-  const revealObserver = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("fx-show");
-        revealObserver.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.12 });
+  if (photo && !reduceMotion) {
+    photo.classList.add("fx-photo");
+  }
 
-  sections.forEach(section => {
-    section.classList.add("fx-animate");
-    revealObserver.observe(section);
-  });
-
-  // Project card stagger
+  // 3. Project cards
   const projects = document.querySelectorAll(
     ".project, .project-card, .work-card"
   );
 
-  const projectObserver = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        const index = [...projects].indexOf(entry.target);
+  if (!reduceMotion && "IntersectionObserver" in window) {
+    const projectObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const index = [...projects].indexOf(entry.target);
 
-        entry.target.style.transitionDelay =
-          `${(index % 6) * 100}ms`;
+          entry.target.style.transitionDelay =
+            `${(index % 4) * 90}ms`;
 
-        entry.target.classList.add("fx-project-visible");
-        projectObserver.unobserve(entry.target);
+          entry.target.classList.add("fx-entered");
+          projectObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    projects.forEach(project => {
+      project.classList.add("fx-project-motion");
+      projectObserver.observe(project);
+
+      const image = project.querySelector("img");
+
+      if (image) {
+        image.parentElement.classList.add("fx-project-image");
       }
     });
-  }, { threshold: 0.12 });
+  }
 
-  projects.forEach(project => {
-    project.classList.add("fx-project");
-    projectObserver.observe(project);
-  });
+  // 4. Navigation active state
+  const navLinks = [...document.querySelectorAll(
+    "header a[href^='#'], nav a[href^='#']"
+  )];
 
-  // Animated section headings
-  const headings = document.querySelectorAll("main h2");
+  const sections = navLinks
+    .map(link => document.querySelector(link.getAttribute("href")))
+    .filter(Boolean);
 
-  const headingObserver = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("fx-heading-visible");
-        headingObserver.unobserve(entry.target);
-      }
+  navLinks.forEach(link => link.classList.add("fx-nav-link"));
+
+  if ("IntersectionObserver" in window) {
+    const navObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navLinks.forEach(link => {
+            const active =
+              link.getAttribute("href") === `#${entry.target.id}`;
+
+            link.classList.toggle("fx-current", active);
+
+            if (active) {
+              link.setAttribute("aria-current", "location");
+            } else {
+              link.removeAttribute("aria-current");
+            }
+          });
+        }
+      });
+    }, {
+      rootMargin: "-25% 0px -65% 0px"
     });
-  }, { threshold: 0.3 });
 
-  headings.forEach(heading => {
-    heading.classList.add("fx-heading");
-    headingObserver.observe(heading);
-  });
+    sections.forEach(section => navObserver.observe(section));
+  }
 
-  // Scroll progress indicator
+  // 5. Reading progress
   const progress = document.createElement("div");
   progress.id = "fx-progress";
+  progress.setAttribute("aria-hidden", "true");
   document.body.appendChild(progress);
 
-  function updateProgress() {
-    const available =
-      document.documentElement.scrollHeight -
-      window.innerHeight;
+  let ticking = false;
 
-    const percentage = available > 0
-      ? (window.scrollY / available) * 100
+  function updateProgress() {
+    const total =
+      document.documentElement.scrollHeight - window.innerHeight;
+
+    const amount = total > 0
+      ? (window.scrollY / total) * 100
       : 0;
 
-    progress.style.width = `${percentage}%`;
+    progress.style.width = `${amount}%`;
+    ticking = false;
   }
 
-  window.addEventListener("scroll", updateProgress, {
-    passive: true
-  });
+  window.addEventListener("scroll", () => {
+    if (!ticking) {
+      window.requestAnimationFrame(updateProgress);
+      ticking = true;
+    }
+  }, { passive: true });
 
   updateProgress();
-
-  // Interactive cursor spotlight
-  if (!reducedMotion &&
-      window.matchMedia("(hover:hover) and (pointer:fine)").matches) {
-
-    const ambient = document.createElement("div");
-    ambient.id = "fx-ambient";
-    document.body.appendChild(ambient);
-
-    window.addEventListener("pointermove", event => {
-      ambient.style.left = `${event.clientX}px`;
-      ambient.style.top = `${event.clientY}px`;
-    }, { passive: true });
-  }
-
-  // Profile image animation
-  const profile = document.querySelector(
-    ".hero img, .profile img, img[alt*='Ronak']"
-  );
-
-  if (profile && !reducedMotion) {
-    profile.classList.add("fx-profile");
-  }
 });
-
